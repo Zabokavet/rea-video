@@ -34,15 +34,15 @@ def kokoro():
 
 def tts(text, voice, speed):
     lang = "en-gb" if voice.startswith("b") else "en-us"
-    h = hashlib.md5(f"{voice}|{speed}|{text}".encode()).hexdigest()[:16]
+    h = hashlib.md5(f"v2|{voice}|{speed}|{text}".encode()).hexdigest()[:16]
     p = os.path.join(BUILD, "tts", h + ".npy")
     if os.path.exists(p):
         return np.load(p)
     s, sr = kokoro().create(text, voice=voice, speed=speed, lang=lang)
     s = np.asarray(s, dtype=np.float32)
-    idx = np.where(np.abs(s) > 0.015)[0]
-    if len(idx):
-        s = s[max(0, idx[0] - int(.02 * SR)): idx[-1] + int(.06 * SR)]
+    idx = np.where(np.abs(s) > 0.008)[0]
+    if len(idx):  # keep a generous tail so soft final consonants (s, t, f) are never clipped
+        s = s[max(0, idx[0] - int(.03 * SR)): idx[-1] + int(.16 * SR)]
     os.makedirs(os.path.dirname(p), exist_ok=True)
     np.save(p, s)
     return s
@@ -88,7 +88,7 @@ class Timeline:
             b.t0 = cur
             if b.say:
                 vname, speed = mod.VOICES[b.who]
-                a = tts(b.say, vname, speed)
+                a = tts(b.d.get("tts", b.say), vname, speed)
                 b.dur = len(a) / SR
                 voice_parts.append((cur, a))
                 ws = b.say.split()
