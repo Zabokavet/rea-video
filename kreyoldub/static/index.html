@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KreyòlDub — Haitian Creole video dubbing</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="/favicon.svg" alt="" width="30" height="30">
+    <div>
+      <div class="brand-name">Kreyòl<span>Dub</span></div>
+      <div class="brand-sub">AI dubbing into Haitian Creole</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div id="providers" class="providers" aria-label="Service status"></div>
+    <button id="logout" class="btn ghost small hidden" type="button">Sign out</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden" role="alert"></div>
+
+<main class="layout">
+  <!-- Progress -->
+  <section class="card span-all" id="progress-card" aria-labelledby="h-progress">
+    <div class="card-head">
+      <h2 id="h-progress">Processing progress</h2>
+      <span id="job-status" class="pill">No video yet</span>
+    </div>
+    <ol id="stepper" class="stepper"></ol>
+    <div id="job-error" class="error-box hidden" role="alert"></div>
+  </section>
+
+  <!-- Upload -->
+  <section class="card" id="upload-card" aria-labelledby="h-upload">
+    <div class="card-head"><h2 id="h-upload"><span class="num">1</span>Upload video</h2></div>
+    <label id="dropzone" class="dropzone" for="file-input">
+      <input id="file-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov">
+      <strong>Tap to choose a video</strong> or drop it here
+      <small>MP4 or MOV · best results: 15–60 s, one visible speaker</small>
+    </label>
+    <label class="field">
+      <span>Context for the translator <em>(optional)</em></span>
+      <textarea id="context" rows="2" maxlength="1000" placeholder="e.g. Cooking tutorial, friendly tone; the host is talking to young Haitians in Miami."></textarea>
+    </label>
+    <div id="upload-progress" class="bar hidden"><div></div></div>
+    <div id="upload-msg" class="muted small"></div>
+    <details class="recent">
+      <summary>Your projects</summary>
+      <ul id="job-list" class="job-list"></ul>
+    </details>
+  </section>
+
+  <!-- Original preview -->
+  <section class="card" id="original-card" aria-labelledby="h-original">
+    <div class="card-head"><h2 id="h-original"><span class="num">2</span>Original video</h2></div>
+    <div class="video-wrap"><video id="original-video" controls playsinline preload="metadata"></video>
+      <div id="original-empty" class="video-empty">Upload a video to preview it here</div></div>
+    <div id="original-info" class="muted small"></div>
+    <div class="lang-box">
+      <div>
+        <div class="label">Detected language</div>
+        <div id="lang-name" class="lang-name">—</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>
+        <div class="label">Dubbed into</div>
+        <div class="lang-name target">Kreyòl Ayisyen</div>
+      </div>
+    </div>
+    <div id="lang-meta" class="muted small"></div>
+  </section>
+
+  <!-- Editor -->
+  <section class="card span-all" id="editor-card" aria-labelledby="h-editor">
+    <div class="card-head">
+      <h2 id="h-editor"><span class="num">3</span>Transcription &amp; Haitian Creole translation editor</h2>
+      <div class="head-actions">
+        <button id="add-line" class="btn ghost small" type="button">+ Add line</button>
+        <button id="retranslate" class="btn ghost small" type="button">Re-translate all</button>
+        <button id="save-lines" class="btn small" type="button">Save edits</button>
+      </div>
+    </div>
+    <p class="muted small">Edit the Kreyòl freely: the voice reads exactly what is written here. Keep each line within its
+      syllable budget so it fits the speaker's mouth. Click a time to jump the original video there; use ▶ to hear one line.</p>
+    <div id="editor" class="editor"><div class="empty">The transcript and translation appear here after analysis.</div></div>
+    <div id="editor-msg" class="muted small"></div>
+  </section>
+
+  <!-- Voice -->
+  <section class="card" id="voice-card" aria-labelledby="h-voice">
+    <div class="card-head"><h2 id="h-voice"><span class="num">4</span>Voice selection</h2></div>
+    <div class="grid2">
+      <label class="field"><span>Voice provider</span><select id="tts-provider"></select></label>
+      <label class="field"><span>Speaking style</span>
+        <select id="style">
+          <option value="natural">Natural</option>
+          <option value="expressive">Expressive</option>
+          <option value="steady">Steady / clear</option>
+        </select></label>
+    </div>
+    <div id="voice-note" class="note small"></div>
+    <div id="speakers" class="speakers"></div>
+    <button id="refresh-voices" class="btn ghost small" type="button">Refresh voice list</button>
+
+    <details class="sub" id="library-box">
+      <summary>Find Haitian voices in the ElevenLabs Voice Library</summary>
+      <div class="row">
+        <input id="lib-q" type="search" value="haitian creole" aria-label="Search voices">
+        <select id="lib-gender" aria-label="Gender"><option value="">Any</option><option value="male">Male</option><option value="female">Female</option></select>
+        <button id="lib-search" class="btn small" type="button">Search</button>
+      </div>
+      <ul id="lib-results" class="lib-results"></ul>
+    </details>
+
+    <details class="sub" id="clone-box">
+      <summary>Use a Haitian voice reference (voice cloning with consent)</summary>
+      <form id="clone-form" class="stack">
+        <p class="small muted">Upload 1–5 clean recordings (1–3 minutes total is ideal) of a native Haitian Creole speaker.
+          The samples are sent to ElevenLabs to create a voice and are <strong>not stored</strong> on this server.</p>
+        <label class="field"><span>Voice name</span><input name="name" required maxlength="80" placeholder="e.g. Jean — Port-au-Prince"></label>
+        <label class="field"><span>Speaker's full name</span><input name="speaker_name" required maxlength="80"></label>
+        <label class="field"><span>Audio samples</span><input name="files" type="file" accept="audio/*" multiple required></label>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required>
+          <span>This is my own voice, or I have the speaker's explicit permission to clone their voice for this
+          project, and I accept the voice provider's cloning terms.</span></label>
+        <button class="btn small" type="submit">Create voice</button>
+        <div id="clone-msg" class="small"></div>
+      </form>
+    </details>
+  </section>
+
+  <!-- Lip sync -->
+  <section class="card" id="lipsync-card" aria-labelledby="h-lipsync">
+    <div class="card-head"><h2 id="h-lipsync"><span class="num">5</span>Lip sync &amp; mix settings</h2></div>
+    <label class="switch"><input id="ls-enabled" type="checkbox"><span>Synchronise lips to the Kreyòl audio</span></label>
+    <div id="ls-note" class="note small"></div>
+    <div class="grid2">
+      <label class="field"><span>Lip-sync model</span><select id="ls-model"></select></label>
+      <label class="field"><span>When lengths differ</span>
+        <select id="ls-mode">
+          <option value="cut_off">Cut off (default)</option>
+          <option value="loop">Loop video</option>
+          <option value="bounce">Bounce video</option>
+          <option value="silence">Pad audio with silence</option>
+          <option value="remap">Remap timing</option>
+        </select></label>
+    </div>
+    <label class="field"><span>Max speed-up to fit a line: <b id="speed-val">1.30×</b></span>
+      <input id="max-speed" type="range" min="1" max="1.6" step="0.05" value="1.3"></label>
+    <label class="field"><span>Background music &amp; ambience volume: <b id="bg-val">100%</b></span>
+      <input id="bg-gain" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <label class="field"><span>Lower background under dialogue: <b id="duck-val">0 dB</b></span>
+      <input id="duck" type="range" min="0" max="18" step="1" value="0"></label>
+    <button id="render" class="btn primary big" type="button">Generate Kreyòl dub</button>
+    <div id="render-msg" class="small"></div>
+  </section>
+
+  <!-- Final -->
+  <section class="card span-all" id="final-card" aria-labelledby="h-final">
+    <div class="card-head"><h2 id="h-final"><span class="num">6</span>Final dubbed video</h2>
+      <div class="head-actions">
+        <a id="download" class="btn primary small disabled" href="#" download aria-disabled="true">Download MP4</a>
+        <button id="delete-job" class="btn danger small" type="button" disabled>Delete video &amp; files</button>
+      </div>
+    </div>
+    <div id="final-warnings"></div>
+    <div class="final-grid">
+      <div class="video-wrap"><video id="final-video" controls playsinline preload="metadata"></video>
+        <div id="final-empty" class="video-empty">Your dubbed video will appear here</div></div>
+      <div id="final-info" class="final-info muted small"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot muted small">
+  KreyòlDub is private: videos are stored only on this server and can be deleted at any time.
+  AI voices and translations can make mistakes — have a native speaker review before publishing.
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
