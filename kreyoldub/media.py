@@ -228,3 +228,70 @@ def shrink_for_upload(src: Path, dst: Path, max_bytes: int) -> Path:
     _run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-map", "0:v:0", "-c:v", "libx264", "-preset", "medium",
           "-b:v", f"{kbps}k", "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-an", str(dst)])
     return dst
+
+
+def speech_regions(x: np.ndarray, *, sr: int = SR, thresh_db: float = -38.0, min_gap: float = 0.45,
+                   min_len: float = 0.3, max_len: float = 12.0, pad: float = 0.12) -> list[tuple[float, float]]:
+    """Energy-based voice activity on a (separated) vocal track -> [(start, end)] in seconds.
+
+    Used to give timestamps to transcription models that return plain text only: each region is transcribed
+    on its own. Long regions are split at their quietest frame so lines stay dubbing-sized."""
+    if x.ndim == 2:
+        x = x.mean(axis=0)
+    hop = int(0.02 * sr)
+    n = len(x) // hop
+    if n == 0:
+        return []
+    frames = x[:n * hop].reshape(n, hop)
+    db = 20 * np.log10(np.sqrt((frames ** 2).mean(axis=1)) + 1e-9)
+    ref = np.percentile(db, 95)
+    active = db > max(thresh_db, ref - 30)
+    regions: list[list[float]] = []
+    i = 0
+    while i < n:
+        if active[i]:
+            j = i
+            while j < n and active[j]:
+                j += 1
+            a, b = i * hop / sr, j * hop / sr
+            if regions and a - regions[-1][1] < min_gap:
+                regions[-1][1] = b
+            else:
+                regions.append([a, b])
+            i = j
+        else:
+            i += 1
+    out: list[tuple[float, float]] = []
+    total = len(x) / sr
+
+    def split(a: float, b: float) -> None:
+        if b - a <= max_len:
+            out.append((a, b))
+            return
+        lo, hi = int((a + max_len * 0.4) / 0.02), int((a + max_len) / 0.02)
+        k = lo + int(np.argmin(db[lo:hi])) if hi > lo else int((a + max_len) / 0.02)
+        cut = k * 0.02
+        split(a, cut)
+        split(cut, b)
+    for a, b in regions:
+        if b - a >= min_len:
+            split(a, b)
+    return [(round(max(0.0, a - pad), 3), round(min(total, b + pad), 3)) for a, b in out]
+
+
+def cut_mp3(src: Path, dst: Path, start: float, end: float) -> None:
+    _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(src), "-vn", "-ac", "1",
+          "-ar", "16000", "-b:a", "64k", str(dst)])
+
+
+def rms_db(x: np.ndarray, spans: list[tuple[float, float]] | None = None, *, sr: int = SR) -> float | None:
+    """Loudness (dBFS RMS) of x, optionally only inside the given spans."""
+    if x.size == 0:
+        return None
+    mono = x.mean(axis=0) if x.ndim == 2 else x
+    if spans:
+        parts = [mono[int(a * sr):int(b * sr)] for a, b in spans if b > a]
+        mono = np.concatenate(parts) if parts else mono[:0]
+    if mono.size < sr // 10:
+        return None
+    return float(20 * np.log10(np.sqrt(np.mean(mono ** 2)) + 1e-9))

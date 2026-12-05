@@ -206,7 +206,7 @@ function applyJob(job, fresh = false) {
 }
 
 function setEditable(on) {
-  for (const el of document.querySelectorAll("#editor textarea, #editor input, #editor select, #add-line, #save-lines, #retranslate"))
+  for (const el of document.querySelectorAll("#editor textarea, #editor input, #editor select, #add-line, #save-lines, #retranslate, #reanalyze"))
     el.disabled = !on;
 }
 
@@ -519,11 +519,38 @@ async function deleteJob() {
   } catch (e) { alert(e.message); }
 }
 
+/* ---------------- diagnostics ---------------- */
+async function runDiagnostics() {
+  const panel = $("#diag-panel"), btn = $("#diag");
+  panel.classList.remove("hidden"); panel.replaceChildren(h("strong", {}, "Testing API keys…"));
+  btn.disabled = true;
+  try {
+    const r = await api("/api/diagnostics");
+    const names = { openai: "OpenAI", elevenlabs: "ElevenLabs", sync: "Sync (lip sync)", local: "Server" };
+    panel.replaceChildren(h("div", { class: "card-head" }, h("strong", {}, "API key test"),
+      h("button", { class: "btn ghost small", type: "button", onclick: () => panel.classList.add("hidden") }, "Close")),
+      h("ul", {}, Object.entries(r).map(([k, v]) => h("li", {},
+        h("span", { class: v.ok === true ? "ok" : v.ok === null ? "unk" : "bad" }, `${v.ok === true ? "✓" : v.ok === null ? "?" : "✕"} ${names[k] || k}`),
+        h("span", {}, v.detail)))));
+  } catch (e) { panel.replaceChildren(h("span", { class: "bad" }, e.message)); }
+  finally { btn.disabled = false; }
+}
+
+async function reanalyze() {
+  if (!S.job) return;
+  if (S.job.segments.length && !confirm("Run transcription and translation again? This replaces all current lines and your edits.")) return;
+  S.dirty = false; S.lastSegSig = "";
+  try { applyJob(await api(`/api/jobs/${S.job.id}/analyze`, { method: "POST", json: { context: $("#context").value } })); }
+  catch (e) { msg($("#editor-msg"), e.message, true); }
+}
+
 /* ---------------- boot ---------------- */
 async function boot() {
   try { await loadStatus(); } catch (e) { $("#banner").textContent = e.message; $("#banner").classList.remove("hidden"); return; }
   setupUpload();
   $("#add-line").addEventListener("click", addLine);
+  $("#reanalyze").addEventListener("click", reanalyze);
+  $("#diag").addEventListener("click", runDiagnostics);
   $("#save-lines").addEventListener("click", () => saveEdits());
   $("#retranslate").addEventListener("click", retranslate);
   $("#render").addEventListener("click", startRender);

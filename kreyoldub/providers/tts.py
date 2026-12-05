@@ -69,19 +69,36 @@ def _elevenlabs(settings: Settings, text: str, voice: str, emotion: str, style: 
         body["language_code"] = settings.elevenlabs_language_code
     if not is_v3:  # request stitching: neighbouring lines keep intonation continuous
         if prev:
-            body["previous_text"] = prev[-500:]
+            body["previous_text"] = prev[-300:]
         if nxt:
-            body["next_text"] = nxt[:500]
-    resp = request("ElevenLabs TTS", "POST", f"{EL}/text-to-speech/{voice}",
-                   params={"output_format": "mp3_44100_128"}, headers=_el_headers(settings), json=body, timeout=120)
+            body["next_text"] = nxt[:300]
+    try:
+        resp = request("ElevenLabs TTS", "POST", f"{EL}/text-to-speech/{voice}",
+                       params={"output_format": "mp3_44100_128"}, headers=_el_headers(settings), json=body, timeout=120)
+    except ProviderError as e:
+        optional = [k for k in ("previous_text", "next_text", "language_code") if k in body]
+        if e.status not in (400, 422) or not (optional or is_v3):
+            raise
+        # an optional field this model/plan rejects: retry with the plain request
+        for k in optional:
+            body.pop(k)
+        if is_v3:
+            body["voice_settings"] = {"stability": 0.5}
+        resp = request("ElevenLabs TTS", "POST", f"{EL}/text-to-speech/{voice}",
+                       params={"output_format": "mp3_44100_128"}, headers=_el_headers(settings), json=body, timeout=120)
+    if not resp.content or len(resp.content) < 200:
+        raise ProviderError("ElevenLabs returned empty audio for this line.", provider="elevenlabs")
     return resp.content
 
 
 def _openai(settings: Settings, text: str, voice: str, emotion: str, style: str) -> bytes:
     if not settings.openai_api_key:
         raise NotConfigured("OpenAI TTS is not configured: set OPENAI_API_KEY on the server.")
-    body: dict = {"model": settings.openai_tts_model, "voice": voice, "input": text, "response_format": "mp3"}
-    if "gpt-4o" in settings.openai_tts_model:
+    from .openai_models import tts_model
+
+    model = tts_model(settings)
+    body: dict = {"model": model, "voice": voice, "input": text, "response_format": "mp3"}
+    if not model.startswith("tts-1"):  # gpt-*-tts models take delivery instructions
         pace = {"expressive": "lively, with natural variation", "steady": "even and clear"}.get(style, "natural")
         body["instructions"] = (
             "Speak in Haitian Creole (Kreyòl Ayisyen) like a native speaker from Haiti, with authentic Haitian "

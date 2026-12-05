@@ -82,6 +82,28 @@ class JobStore:
             self.s.data_dir.chmod(0o700)
         except OSError:
             pass
+        self.recover_interrupted()
+
+    def recover_interrupted(self) -> int:
+        """Jobs left 'analyzing'/'rendering' by a server restart can never finish: mark them failed so the
+        user can simply run the step again instead of waiting forever."""
+        n = 0
+        for p in self.s.jobs_dir.glob("*/job.json"):
+            try:
+                j = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if j.get("status") in ("analyzing", "rendering"):
+                was = j["status"]
+                for st in j.get("stages", {}).values():
+                    if st.get("status") == "running":
+                        st.update(status="error", message="Interrupted by a server restart.", progress=None)
+                j["status"] = "review" if was == "analyzing" and j.get("segments") else \
+                    ("review" if was == "rendering" else "error")
+                j["error"] = "Processing was interrupted by a server restart — please run this step again."
+                self.save(j)
+                n += 1
+        return n
 
     # ---------- storage ----------
     def dir(self, job_id: str) -> Path:
@@ -275,7 +297,7 @@ class JobStore:
         self._stage(job_id, "detect", "running", "Listening…")
         self._stage(job_id, "transcribe", "running", "Transcribing dialogue…")
         try:
-            res = stt_p.transcribe(self.s, d / "stt.mp3")
+            res = stt_p.transcribe(self.s, d / "stt.mp3", vad_source=stt_src)
         except NotConfigured as e:
             for k in ("detect", "transcribe"):
                 self._stage(job_id, k, "not_configured", str(e))
@@ -283,6 +305,9 @@ class JobStore:
             self._stage(job_id, "review", "waiting", "Add the dialogue lines manually, or configure an API key.")
             self.update(job_id, lambda j: j.update(status="review"))
             return
+        if res.get("notes"):
+            notes = res["notes"]
+            self.update(job_id, lambda j: j["warnings"].extend(f"Transcription: {n}" for n in notes))
         segs = []
         for i, s in enumerate(res["segments"]):
             segs.append({"id": i + 1, "start": round(s["start"], 3), "end": round(max(s["end"], s["start"] + 0.2), 3),
@@ -534,6 +559,15 @@ class JobStore:
         spans = [(s["start"], s["start"] + (fits[s["id"]]["clip_seconds"] / max(fits[s["id"]]["speed"], 1e-3)))
                  for s in segs]
         sep_ok = bool((job.get("separation") or {}).get("ok")) and (d / "background.wav").is_file()
+        # match the Kreyòl dialogue loudness to the original speaker (within ±9 dB)
+        ref_path = d / ("vocals.wav" if sep_ok and (d / "vocals.wav").is_file() else "audio.wav")
+        orig_spans = [(s["start"], s["end"]) for s in segs]
+        ref_db = media.rms_db(media.load(ref_path), orig_spans)
+        new_db = media.rms_db(track, spans)
+        if ref_db is not None and new_db is not None:
+            gain_db = max(-9.0, min(9.0, ref_db - new_db - (0 if sep_ok else 2)))
+            track = track * (10 ** (gain_db / 20))
+            media.save_wav(track, d / "dialogue.wav")
         if sep_ok:
             bg = media.load(d / "background.wav")
             out = media.mix(track, bg, bg_gain=rs["background_gain"], duck_db=rs["duck_db"], spans=spans)

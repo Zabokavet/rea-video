@@ -19,11 +19,13 @@
   </div>
   <div class="top-actions">
     <div id="providers" class="providers" aria-label="Service status"></div>
+    <button id="diag" class="btn ghost small" type="button">Test API keys</button>
     <button id="logout" class="btn ghost small hidden" type="button">Sign out</button>
   </div>
 </header>
 
 <div id="banner" class="banner hidden" role="alert"></div>
+<section id="diag-panel" class="diag hidden" aria-live="polite"></section>
 
 <main class="layout">
   <!-- Progress -->
@@ -81,6 +83,7 @@
     <div class="card-head">
       <h2 id="h-editor"><span class="num">3</span>Transcription &amp; Haitian Creole translation editor</h2>
       <div class="head-actions">
+        <button id="reanalyze" class="btn ghost small" type="button">Re-run analysis</button>
         <button id="add-line" class="btn ghost small" type="button">+ Add line</button>
         <button id="retranslate" class="btn ghost small" type="button">Re-translate all</button>
         <button id="save-lines" class="btn small" type="button">Save edits</button>

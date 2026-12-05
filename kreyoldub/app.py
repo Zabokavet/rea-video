@@ -147,6 +147,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         st["lipsync_options"] = {"models": lipsync_p.MODELS, "sync_modes": lipsync_p.SYNC_MODES}
         return st
 
+    @app.get("/api/diagnostics")
+    async def diagnostics():
+        from .diagnostics import run
+        return await run_in_threadpool(run, s)
+
     @app.get("/api/jobs")
     async def list_jobs():
         return {"jobs": store.list()}

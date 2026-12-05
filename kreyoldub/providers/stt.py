@@ -1,9 +1,10 @@
 """Speech-to-text with language detection.
 
-- OpenAI `whisper-1` (verbose_json): detected language + segment timestamps.
-- OpenAI `gpt-4o-transcribe-diarize` (diarized_json): segments with speaker labels; no language field,
-  so the translation step reports the source language instead.
-- ElevenLabs Scribe (`scribe_v1`): language code + word timestamps + speaker diarization.
+- ElevenLabs Scribe (`scribe_v2`, preferred): language code + word timestamps + speaker diarization.
+- OpenAI `whisper-1` (verbose_json): detected language + segment timestamps (OpenAI retires it on 2027-02-26).
+- OpenAI `gpt-4o-transcribe-diarize` (diarized_json): segments with speaker labels.
+- Any other OpenAI transcription model (e.g. `gpt-transcribe`): text only, so speech regions are found locally
+  and transcribed one by one. Models without a language field leave detection to the translation step.
 """
 from __future__ import annotations
 
@@ -44,31 +45,66 @@ def _clean(text: str) -> str:
     return " ".join((text or "").split())
 
 
-def transcribe(settings: Settings, audio: Path) -> dict:
-    """-> {"language": {...} | None, "segments": [{start, end, text, speaker}], "provider", "model"}"""
-    provider = settings.resolved_stt()
-    if provider is None:
-        raise NotConfigured("Transcription is not configured: set OPENAI_API_KEY or ELEVENLABS_API_KEY on the server.")
-    if provider == "openai":
-        return _openai(settings, audio)
-    return _scribe(settings, audio)
+def transcribe(settings: Settings, audio: Path, vad_source: Path | None = None) -> dict:
+    """-> {"language": {...} | None, "segments": [{start, end, text, speaker}], "provider", "model", "notes"}
 
-
-def _openai(settings: Settings, audio: Path) -> dict:
-    model = settings.openai_stt_model
-    diarize = "diarize" in model
-    data: list[tuple[str, str]] = [("model", model)]
-    if diarize:
-        data += [("response_format", "diarized_json"), ("chunking_strategy", "auto")]
-    elif model.startswith("whisper"):
-        data += [("response_format", "verbose_json"), ("timestamp_granularities[]", "segment")]
+    `audio` is a small MP3 of the (separated) dialogue; `vad_source` the matching WAV, used to timestamp
+    models that only return text. In auto mode ElevenLabs Scribe is tried first (timestamps + speakers +
+    language), then OpenAI; if the first provider fails the next one is tried."""
+    if settings.stt_provider in ("openai", "elevenlabs"):
+        order = [settings.stt_provider]
     else:
-        raise ProviderError(f"STT model '{model}' does not return timestamps; use whisper-1 or "
-                            "gpt-4o-transcribe-diarize (OPENAI_STT_MODEL).", provider="openai")
+        order = ["elevenlabs", "openai"]
+    order = [p for p in order if (settings.elevenlabs_api_key if p == "elevenlabs" else settings.openai_api_key)]
+    if not order:
+        raise NotConfigured("Transcription is not configured: set ELEVENLABS_API_KEY or OPENAI_API_KEY on the server.")
+    errors: list[str] = []
+    for prov in order:
+        try:
+            res = _scribe(settings, audio) if prov == "elevenlabs" else _openai(settings, audio, vad_source)
+            if errors:
+                res.setdefault("notes", []).append("Fell back after: " + " | ".join(errors))
+            return res
+        except NotConfigured:
+            raise
+        except ProviderError as e:
+            errors.append(str(e))
+    raise ProviderError("Transcription failed: " + " | ".join(errors))
+
+
+def _post_openai(settings: Settings, audio_name: str, audio_bytes: bytes, data: list[tuple[str, str]]) -> dict:
     resp = request("OpenAI transcription", "POST", f"{settings.openai_base_url}/audio/transcriptions",
                    headers={"Authorization": f"Bearer {settings.openai_api_key}"},
-                   files={"file": (audio.name, audio.read_bytes(), "audio/mpeg")}, data=data, timeout=300)
-    body = resp.json()
+                   files={"file": (audio_name, audio_bytes, "audio/mpeg")}, data=data, timeout=300)
+    return resp.json()
+
+
+def _openai(settings: Settings, audio: Path, vad_source: Path | None) -> dict:
+    from .openai_models import stt_model
+
+    model = stt_model(settings)
+    if model.startswith("whisper"):
+        try:
+            return _openai_whisper(settings, audio, model)
+        except ProviderError as e:  # e.g. whisper-1 retired: continue with a text-only model + VAD timestamps
+            if e.status not in (400, 404) or vad_source is None:
+                raise
+            model = "gpt-transcribe"
+    if "diarize" in model:
+        body = _post_openai(settings, audio.name, audio.read_bytes(),
+                            [("model", model), ("response_format", "diarized_json"), ("chunking_strategy", "auto")])
+        segs = [{"start": float(s.get("start", 0)), "end": float(s.get("end", 0)), "text": _clean(s.get("text", "")),
+                 "speaker": str(s.get("speaker") or "A")} for s in body.get("segments") or []]
+        return {"language": None, "segments": [s for s in segs if s["text"]], "provider": "openai", "model": model}
+    if vad_source is None:
+        raise ProviderError(f"STT model '{model}' returns no timestamps and no audio was given to time it.",
+                            provider="openai")
+    return _openai_by_regions(settings, model, vad_source)
+
+
+def _openai_whisper(settings: Settings, audio: Path, model: str) -> dict:
+    body = _post_openai(settings, audio.name, audio.read_bytes(),
+                        [("model", model), ("response_format", "verbose_json"), ("timestamp_granularities[]", "segment")])
     segs = []
     for s in body.get("segments") or []:
         text = _clean(s.get("text", ""))
@@ -80,6 +116,26 @@ def _openai(settings: Settings, audio: Path) -> dict:
         segs = [{"start": 0.0, "end": float(body.get("duration") or 0), "text": _clean(body["text"]), "speaker": "A"}]
     return {"language": normalise_language(body.get("language")), "segments": segs, "provider": "openai",
             "model": model}
+
+
+def _openai_by_regions(settings: Settings, model: str, vad_source: Path) -> dict:
+    """Text-only transcription models: find speech regions locally, transcribe each one."""
+    import tempfile
+
+    from .. import media
+
+    regions = media.speech_regions(media.load(vad_source))
+    segs = []
+    with tempfile.TemporaryDirectory() as td:
+        for i, (a, b) in enumerate(regions):
+            clip = Path(td) / f"r{i}.mp3"
+            media.cut_mp3(vad_source, clip, a, b)
+            body = _post_openai(settings, clip.name, clip.read_bytes(), [("model", model), ("response_format", "json")])
+            text = _clean(body.get("text", ""))
+            if text:
+                segs.append({"start": a, "end": b, "text": text, "speaker": "A"})
+    return {"language": None, "segments": segs, "provider": "openai", "model": model,
+            "notes": ["Timestamps from local voice-activity detection."]}
 
 
 def group_words(words: list[dict], *, max_gap: float = 0.6, max_len: float = 12.0) -> list[dict]:

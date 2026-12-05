@@ -1,0 +1,25 @@
+# One-click deploy of KreyòlDub on Render (https://render.com): New → Blueprint → pick this repo.
+# Render asks for the secret values below; nothing secret is stored in this file.
+services:
+  - type: web
+    name: kreyoldub
+    runtime: docker
+    dockerfilePath: ./kreyoldub/Dockerfile
+    dockerContext: .
+    plan: starter            # a persistent disk needs a paid instance; videos are processed on this machine
+    healthCheckPath: /healthz
+    disk:
+      name: kreyoldub-data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: KREYOLDUB_PASSWORD
+        sync: false
+      - key: KREYOLDUB_SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: SYNC_API_KEY
+        sync: false

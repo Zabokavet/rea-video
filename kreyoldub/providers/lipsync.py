@@ -21,6 +21,7 @@ SYNC_MODES = ["cut_off", "loop", "bounce", "silence", "remap"]
 MODELS = ["lipsync-2", "lipsync-2-pro"]
 _DONE = {"COMPLETED"}
 _FAILED = {"FAILED", "REJECTED", "CANCELED", "CANCELLED", "TIMED_OUT"}
+_NOOP = {"NO_OP"}  # finished without lip-syncing anything (e.g. no face found)
 
 
 def _headers(settings: Settings) -> dict:
@@ -31,17 +32,25 @@ def _headers(settings: Settings) -> dict:
 
 def lipsync(settings: Settings, video: Path, audio: Path, out: Path, *, model: str | None = None,
             sync_mode: str = "cut_off", progress: Callable[[str], None] | None = None,
-            timeout_s: float = 1800, poll_s: float = 5.0) -> dict:
+            timeout_s: float = 1800, poll_s: float = 10.0) -> dict:
     headers = _headers(settings)
     for p in (video, audio):
         if p.stat().st_size > MAX_UPLOAD:
             raise ProviderError(f"{p.name} is larger than the 20 MB lip-sync upload limit.", provider="sync")
     model = model or settings.sync_model
     options = {"sync_mode": sync_mode if sync_mode in SYNC_MODES else "cut_off"}
-    resp = request("Sync lip-sync", "POST", f"{API}/generate", headers=headers, timeout=600, retries=0,
-                   files={"video": (video.name, video.read_bytes(), "video/mp4"),
-                          "audio": (audio.name, audio.read_bytes(), "audio/wav")},
-                   data={"model": model, "options": json.dumps(options)})
+    files = {"video": (video.name, video.read_bytes(), "video/mp4"),
+             "audio": (audio.name, audio.read_bytes(), "audio/wav")}
+    data = {"model": model, "options": json.dumps(options)}
+    try:
+        resp = request("Sync lip-sync", "POST", f"{API}/generate", headers=headers, timeout=600, retries=0,
+                       files=files, data=data)
+    except ProviderError as e:
+        if e.status not in (404, 405, 415):
+            raise
+        # some API versions take multipart uploads on a dedicated path
+        resp = request("Sync lip-sync", "POST", f"{API}/generate/upload", headers=headers, timeout=600, retries=0,
+                       files=files, data=data)
     job = resp.json()
     gen_id = job.get("id")
     if not gen_id:
@@ -51,6 +60,9 @@ def lipsync(settings: Settings, video: Path, audio: Path, out: Path, *, model: s
     while True:
         if status in _DONE:
             break
+        if status in _NOOP:
+            raise ProviderError("Lip sync found nothing to sync (no clear face/mouth detected in the video).",
+                                provider="sync")
         if status in _FAILED:
             raise ProviderError(f"Lip sync {status.lower()}: {job.get('error') or job.get('errorCode') or 'no details'}",
                                 provider="sync")
@@ -71,3 +83,15 @@ def lipsync(settings: Settings, video: Path, audio: Path, out: Path, *, model: s
             for chunk in r.iter_content(1 << 20):
                 fh.write(chunk)
     return {"id": gen_id, "model": model, "sync_mode": options["sync_mode"]}
+
+
+def check_key(settings: Settings) -> dict:
+    """Cheap authenticated call to validate SYNC_API_KEY without creating a generation."""
+    headers = _headers(settings)
+    try:
+        request("Sync", "GET", f"{API}/generations", headers=headers, timeout=30, retries=0, params={"limit": 1})
+        return {"ok": True, "detail": "API key accepted."}
+    except ProviderError as e:
+        if e.status in (401, 403):
+            return {"ok": False, "detail": str(e)}
+        return {"ok": None, "detail": "Key could not be checked in advance; it is verified on the first lip-sync job."}

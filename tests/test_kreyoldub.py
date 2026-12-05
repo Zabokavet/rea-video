@@ -144,11 +144,11 @@ def test_elevenlabs_tts_request(tmp_path, monkeypatch):
 
     def fake(method, url, **kw):
         seen.update(url=url, body=kw["json"], key=kw["headers"]["xi-api-key"], params=kw.get("params"))
-        return FakeResp(content=b"ID3mp3")
+        return FakeResp(content=b"ID3mp3" * 100)
     monkeypatch.setattr("requests.request", fake)
     out = tts_p.synthesize(s, "elevenlabs", text="Bonjou tout moun", voice="abc123", emotion="happy",
                            previous_text="Anvan", next_text="Apre")
-    assert out == b"ID3mp3" and seen["url"].endswith("/text-to-speech/abc123")
+    assert out == b"ID3mp3" * 100 and seen["url"].endswith("/text-to-speech/abc123")
     assert seen["body"]["model_id"] == "eleven_multilingual_v2" and seen["body"]["previous_text"] == "Anvan"
     assert "[" not in seen["body"]["text"]                    # audio tags only for v3
 
@@ -156,7 +156,7 @@ def test_elevenlabs_tts_request(tmp_path, monkeypatch):
 def test_v3_uses_audio_tags_and_discrete_stability(tmp_path, monkeypatch):
     s = _settings(tmp_path, monkeypatch, ELEVENLABS_API_KEY="el-test", ELEVENLABS_TTS_MODEL="eleven_v3")
     seen = {}
-    monkeypatch.setattr("requests.request", lambda m, u, **kw: (seen.update(kw["json"]), FakeResp(content=b"x"))[1])
+    monkeypatch.setattr("requests.request", lambda m, u, **kw: (seen.update(kw["json"]), FakeResp(content=b"x" * 500))[1])
     tts_p.synthesize(s, "elevenlabs", text="Mwen kontan anpil!", voice="v", emotion="excited", style="expressive")
     assert seen["text"].startswith("[excited]") and seen["voice_settings"] == {"stability": 0.0}
     assert "previous_text" not in seen
@@ -280,3 +280,130 @@ def test_clone_requires_consent(tmp_path, monkeypatch):
     r = c.post("/api/voices/clone", data={"name": "X", "speaker_name": "Jean"},
                files={"files": ("a.mp3", b"123", "audio/mpeg")})
     assert r.status_code == 400 and "permission" in r.json()["error"]
+
+
+# ---------------- robustness ----------------
+
+def test_speech_regions_find_speech_and_split_long():
+    sr = media.SR
+    x = np.zeros(sr * 30, np.float32)
+    t_ = np.arange(sr * 2) / sr
+    x[sr * 2:sr * 4] = 0.3 * np.sin(2 * np.pi * 200 * t_)          # 2-4 s
+    long = np.arange(sr * 20) / sr
+    x[sr * 8:sr * 28] = 0.3 * np.sin(2 * np.pi * 200 * long) * (0.4 + 0.6 * (np.sin(2 * np.pi * 0.25 * long) > -0.9))
+    regs = media.speech_regions(x)
+    assert abs(regs[0][0] - 1.88) < 0.1 and abs(regs[0][1] - 4.12) < 0.1
+    assert all(b - a <= 12.5 for a, b in regs) and len(regs) >= 3
+
+
+def test_whisper_retired_falls_back_to_region_transcription(tmp_path, monkeypatch):
+    s = _settings(tmp_path, monkeypatch, OPENAI_API_KEY="sk-test")
+    wav = tmp_path / "v.wav"
+    x = np.zeros((2, media.SR * 6), np.float32)
+    x[:, media.SR:media.SR * 3] = 0.3 * np.sin(2 * np.pi * 200 * np.arange(media.SR * 2) / media.SR)
+    media.save_wav(x, wav)
+    models = []
+
+    def fake(method, url, **kw):
+        if url.endswith("/models"):
+            return FakeResp(body={"data": [{"id": "whisper-1"}, {"id": "gpt-transcribe"}]})
+        model = dict(kw["data"])["model"]
+        models.append(model)
+        if model == "whisper-1":
+            return FakeResp(404, {"error": {"message": "The model whisper-1 has been deprecated"}})
+        return FakeResp(body={"text": "Bonjour à tous"})
+    monkeypatch.setattr("requests.request", fake)
+    res = stt_p.transcribe(s, _tone(tmp_path / "a.mp3", 1), vad_source=wav)
+    assert models[0] == "whisper-1" and models[1] == "gpt-transcribe"
+    assert res["segments"][0]["text"] == "Bonjour à tous" and 0.8 < res["segments"][0]["start"] < 1.0
+
+
+def test_auto_stt_prefers_scribe_and_falls_back_to_openai(tmp_path, monkeypatch):
+    s = _settings(tmp_path, monkeypatch, OPENAI_API_KEY="sk", ELEVENLABS_API_KEY="el")
+    calls = []
+
+    def fake(method, url, **kw):
+        calls.append(url)
+        if "elevenlabs" in url:
+            return FakeResp(402, {"detail": {"message": "quota"}})
+        if url.endswith("/models"):
+            return FakeResp(body={"data": []})
+        return FakeResp(body={"language": "french", "segments": [{"start": 0, "end": 1, "text": "Salut"}]})
+    monkeypatch.setattr("requests.request", fake)
+    res = stt_p.transcribe(s, _tone(tmp_path / "a.mp3", 1))
+    assert "speech-to-text" in calls[0] and res["provider"] == "openai" and "Fell back" in res["notes"][0]
+
+
+def test_translation_retries_incomplete_json_and_picks_available_model(tmp_path, monkeypatch):
+    s = _settings(tmp_path, monkeypatch, OPENAI_API_KEY="sk", OPENAI_TRANSLATE_MODEL="gpt-retired")
+    segs = [{"id": 1, "start": 0, "end": 2, "text": "Hi"}, {"id": 2, "start": 2, "end": 4, "text": "Bye"}]
+    answers = iter(['{"segments":[{"id":1,"kreyol":"Alo"}]}',
+                    '{"source_language":"English","segments":[{"id":1,"kreyol":"Alo"},{"id":2,"kreyol":"Babay"}]}'])
+    used = []
+
+    def fake(method, url, **kw):
+        if url.endswith("/models"):
+            return FakeResp(body={"data": [{"id": "gpt-4.1"}, {"id": "gpt-4o-mini-tts"}, {"id": "whisper-1"}]})
+        used.append(kw["json"]["model"])
+        return FakeResp(body={"choices": [{"message": {"content": next(answers)}}]})
+    monkeypatch.setattr("requests.request", fake)
+    from kreyoldub.providers import openai_models
+    openai_models._cache.clear()
+    res = translate_p.translate(s, segs, "English")
+    assert res["lines"] == {1: "Alo", 2: "Babay"} and used == ["gpt-4.1", "gpt-4.1"]
+    openai_models._cache.clear()
+
+
+def test_tts_retries_without_optional_fields(tmp_path, monkeypatch):
+    s = _settings(tmp_path, monkeypatch, ELEVENLABS_API_KEY="el", ELEVENLABS_TTS_MODEL="eleven_multilingual_v2",
+                  ELEVENLABS_LANGUAGE_CODE="ht")
+    bodies = []
+
+    def fake(method, url, **kw):
+        bodies.append(dict(kw["json"]))
+        if len(bodies) == 1:
+            return FakeResp(400, {"detail": {"message": "unsupported language_code"}})
+        return FakeResp(content=b"a" * 1000)
+    monkeypatch.setattr("requests.request", fake)
+    tts_p.synthesize(s, "elevenlabs", text="Bonswa", voice="v", previous_text="x")
+    assert "language_code" in bodies[0] and "language_code" not in bodies[1] and "previous_text" not in bodies[1]
+
+
+def test_sync_noop_is_reported(tmp_path, monkeypatch):
+    s = _settings(tmp_path, monkeypatch, SYNC_API_KEY="k")
+    v, a = _video(tmp_path / "v.mp4", 1), _tone(tmp_path / "a.wav", 1)
+    monkeypatch.setattr("requests.request", lambda m, u, **kw: FakeResp(body={"id": "g", "status": "NO_OP"}))
+    from kreyoldub.providers import ProviderError
+    with pytest.raises(ProviderError, match="no clear face"):
+        lipsync_p.lipsync(s, v, a, tmp_path / "o.mp4", poll_s=0)
+
+
+def test_interrupted_jobs_are_recovered(tmp_path, monkeypatch):
+    from kreyoldub.jobs import JobStore
+
+    s = _settings(tmp_path, monkeypatch)
+    store = JobStore(s)
+    job = store.create("c.mp4", lambda p: p.write_bytes(_video(tmp_path / "c.mp4", 16).read_bytes()))
+    store.update(job["id"], lambda j: (j.update(status="rendering"), j["stages"]["voice"].update(status="running")))
+    JobStore(s)  # simulates a restart
+    j = store.load(job["id"])
+    assert j["status"] == "review" and "restart" in j["error"] and j["stages"]["voice"]["status"] == "error"
+
+
+def test_diagnostics_reports_each_service(tmp_path, monkeypatch):
+    from kreyoldub import diagnostics
+    from kreyoldub.providers import openai_models
+
+    openai_models._cache.clear()
+    s = _settings(tmp_path, monkeypatch, OPENAI_API_KEY="sk", ELEVENLABS_API_KEY="bad")
+
+    def fake(method, url, **kw):
+        if url.endswith("/models"):
+            return FakeResp(body={"data": [{"id": "gpt-4.1"}, {"id": "whisper-1"}, {"id": "gpt-4o-mini-tts"}]})
+        return FakeResp(401, {"detail": {"message": "invalid api key"}})
+    monkeypatch.setattr("requests.request", fake)
+    r = diagnostics.run(s)
+    assert r["openai"]["ok"] is True and r["openai"]["models"]["translation"] == "gpt-4.1"
+    assert r["elevenlabs"]["ok"] is False and "401" in r["elevenlabs"]["detail"]
+    assert r["sync"]["configured"] is False and r["local"]["ok"] is True
+    openai_models._cache.clear()

@@ -15,8 +15,8 @@ Upload ─► separate voice/background ─► detect language + transcribe ─�
 | Step | Provider | Needs |
 |---|---|---|
 | Separate dialogue from music/ambience | UVR MDX-Net ONNX model, **runs locally** (downloads ~67 MB once, checksum-verified) | nothing |
-| Language detection + transcription | OpenAI `whisper-1`, or ElevenLabs Scribe (adds speaker diarization) | `OPENAI_API_KEY` or `ELEVENLABS_API_KEY` |
-| Translation into Kreyòl | OpenAI chat model (`gpt-4.1` by default) with a Haitian dubbing-adapter prompt: IPN orthography, everyday spoken Kreyòl, a syllable budget per line | `OPENAI_API_KEY` |
+| Language detection + transcription | ElevenLabs Scribe v2 first (timestamps, speaker labels, language). Falls back to OpenAI `whisper-1`, and after OpenAI retires that model (2027-02-26) to `gpt-transcribe` with local voice-activity timestamps. | `ELEVENLABS_API_KEY` and/or `OPENAI_API_KEY` |
+| Translation into Kreyòl | OpenAI chat model with a Haitian dubbing-adapter prompt: IPN orthography, everyday spoken Kreyòl, a syllable budget per line. The configured model (`gpt-4.1`) is checked against your account, and the best available one is used if it's gone. | `OPENAI_API_KEY` |
 | Haitian Creole voice | **ElevenLabs** (recommended): your voices, Voice Library voices, or a consenting speaker's clone. OpenAI TTS is a secondary option. | `ELEVENLABS_API_KEY` |
 | Voice reference / cloning | ElevenLabs Instant Voice Cloning. Needs a consent attestation, and the samples are not stored. | `ELEVENLABS_API_KEY` |
 | Lip sync | Sync (sync.so) `lipsync-2` / `lipsync-2-pro` | `SYNC_API_KEY` |
@@ -42,7 +42,14 @@ To try it on your phone over the same Wi-Fi, set `KREYOLDUB_PASSWORD` in `.env`,
 `python -m kreyoldub --host 0.0.0.0`, and open `http://<your-computer-ip>:8000`. The server won't listen on
 the network without a password.
 
-### Docker / cloud hosting (to get a link you can open anywhere)
+### One-click cloud deploy (a link you can open in Chrome anywhere)
+
+The repo includes a Render blueprint (`render.yaml`). On render.com: **New → Blueprint → connect this GitHub
+repo → Apply**. When asked, fill in `KREYOLDUB_PASSWORD`, `OPENAI_API_KEY`, `ELEVENLABS_API_KEY` and
+`SYNC_API_KEY`. After the build, Render gives you a `https://kreyoldub-xxxx.onrender.com` link protected by your
+password. It uses a paid Starter instance with a 10 GB disk, so uploads survive restarts.
+
+### Docker / other hosts
 
 ```bash
 docker build -f kreyoldub/Dockerfile -t kreyoldub .
@@ -63,7 +70,12 @@ public https URL. Keep the password on, and stop the tunnel when you're done.
 3. **Sync**: sync.so → dashboard → API keys → `SYNC_API_KEY`. Direct uploads are limited to 20 MB, so
    KreyòlDub re-encodes larger clips at the same resolution before sending them.
 
-Restart the server after changing `.env`. The coloured dots in the header show what is configured.
+Restart the server after changing `.env`. The coloured dots in the header show what is configured. Then
+click **Test API keys** (top right): it makes cheap read-only calls to each service and reports whether the key
+works, which models will be used, and your ElevenLabs quota. Do this before your first real video.
+
+**The cheapest complete setup** is ElevenLabs (transcription + Haitian voice) + OpenAI (translation) + Sync
+(lip sync). Without Sync you still get a dubbed MP4, just not lip-synced.
 
 ## Getting an authentic Haitian voice
 
@@ -122,5 +134,9 @@ The voice decides how good the dub sounds, so:
 - Code: `kreyoldub/app.py` (FastAPI routes, auth), `jobs.py` (pipeline, job state), `media.py` (FFmpeg/numpy),
   `providers/` (one module per capability: `stt`, `translate`, `tts`, `lipsync`, `separation`). To swap a vendor,
   edit or add a provider module. The pipeline only calls `transcribe / translate / synthesize / lipsync`.
+- Reliability: transcription falls back across providers. Translation retries incomplete answers and works in
+  batches of 40 lines. ElevenLabs calls retry without optional fields a model rejects. Sync's `NO_OP` (no face
+  found) becomes a clear error. Jobs interrupted by a server restart are marked so you can re-run them, and the
+  Kreyòl dialogue is loudness-matched to the original speaker.
 - Tests: `python3 -m pytest -q tests/test_kreyoldub.py`. HTTP is mocked to check the request shapes. The web
   test runs the real FFmpeg pipeline on a synthetic clip.

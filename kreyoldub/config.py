@@ -84,7 +84,7 @@ class Settings:
             openai_tts_model=_env("OPENAI_TTS_MODEL") or "gpt-4o-mini-tts",
             elevenlabs_api_key=_env("ELEVENLABS_API_KEY"),
             elevenlabs_tts_model=_env("ELEVENLABS_TTS_MODEL") or "eleven_v3",
-            elevenlabs_stt_model=_env("ELEVENLABS_STT_MODEL") or "scribe_v1",
+            elevenlabs_stt_model=_env("ELEVENLABS_STT_MODEL") or "scribe_v2",
             elevenlabs_language_code=_env("ELEVENLABS_LANGUAGE_CODE"),
             sync_api_key=_env("SYNC_API_KEY"),
             sync_model=_env("SYNC_MODEL") or "lipsync-2",
@@ -103,11 +103,11 @@ class Settings:
             return "openai" if self.openai_api_key else None
         if self.stt_provider == "elevenlabs":
             return "elevenlabs" if self.elevenlabs_api_key else None
-        # auto: Whisper first (language detection + timestamps), then Scribe
-        if self.openai_api_key:
-            return "openai"
+        # auto: Scribe first (timestamps + speakers + language, not affected by the whisper-1 retirement)
         if self.elevenlabs_api_key:
             return "elevenlabs"
+        if self.openai_api_key:
+            return "openai"
         return None
 
     def available_tts(self) -> list[str]:
