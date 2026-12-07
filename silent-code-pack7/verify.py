@@ -10,7 +10,7 @@ NUM = {"2": "two", "30": "thirty", "20": "twenty", "1": "one", "3": "three", "5"
 def norm(text):
     text = text.lower().replace("a.m.", "am").replace("a m", "am")
     toks = re.findall(r"[a-z0-9']+", text.replace("’", "'"))
-    return [NUM.get(t, t).strip("'") for t in toks]
+    return [x for x in (NUM.get(t, t).strip("'") for t in toks) if x]
 
 
 def probe(f):
