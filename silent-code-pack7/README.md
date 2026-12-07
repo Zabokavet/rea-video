@@ -18,7 +18,9 @@ speech-to-text transcript compared word by word with the script.
 Every frame is drawn in code (Pillow + numpy) and encoded with ffmpeg. No stock footage and no AI video model.
 
 - **Voice:** Piper `en_US-norman-medium` (offline TTS), the same voice in all 5. It is pitched down about 6%,
-  with low-end EQ and a little room. The script is read phrase by phrase, exactly as written.
+  with low-end EQ and a little room. The script is read sentence by sentence, exactly as written. Each sentence is
+  synthesized up to 14 times and Whisper keeps the take that best matches the script, since this voice
+  sometimes garbles very short phrases.
 - **Captions:** karaoke style, white text with a black stroke. The word being spoken turns gold. Word timings
   come from the synthesis itself.
 - **Hook:** in big Anton type for the first 3 seconds, with the accent word coloured.
@@ -39,7 +41,8 @@ Every frame is drawn in code (Pillow + numpy) and encoded with ffmpeg. No stock 
 ```bash
 pip install piper-tts numpy pillow faster-whisper   # + ffmpeg
 # voice: en_US-norman-medium.onnx(.json) from huggingface.co/rhasspy/piper-voices
-python3 tts.py voices/en_US-norman-medium.onnx work        # narration + word timings
+WHISPER_DIR=whisper python3 tts.py voices/en_US-norman-medium.onnx work   # narration + word timings; each sentence
+                                                           # is re-synthesized until Whisper hears the script
 for n in 1 2 3 4 5; do python3 make.py $n work; done      # videos -> work/<slug>/<slug>.mp4
 python3 covers.py work final                               # covers
 python3 verify.py final                                    # checks

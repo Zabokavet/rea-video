@@ -24,12 +24,16 @@ def probe(f):
 def main():
     d = Path(sys.argv[1])
     from faster_whisper import WhisperModel
-    m = WhisperModel("base.en", device="cpu", compute_type="int8", download_root=sys.argv[2] if len(sys.argv) > 2 else None)
+    m = WhisperModel("small.en", device="cpu", compute_type="int8", download_root=sys.argv[2] if len(sys.argv) > 2 else None)
     report = []
     for n, v in VIDEOS.items():
         f = d / f"{v['slug']}.mp4"
         dur, w, h, fps, has_a = probe(f)
-        segs, _ = m.transcribe(str(f), language="en", beam_size=5, initial_prompt="Narcissist, no contact, DARVO.")
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        import numpy as np
+        audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+        segs, _ = m.transcribe(audio, language="en", beam_size=5, initial_prompt="Narcissist, no contact, DARVO.")
         heard = " ".join(s.text for s in segs)
         ref, hyp = norm(v["narration"]), norm(heard)
         sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)
