@@ -21,3 +21,4 @@ scripts/roundtrip_compare.py
 # video studio
 studio/outputs/
 studio/.jobs/
+studio/projects/
