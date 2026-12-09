@@ -19,3 +19,4 @@ Nothing here costs money. Kaggle's free tier has no paid upgrade that this workf
 - **Job runs but has no GPU (`torch ... cuda False`) and no internet (`name resolution` errors)**: the Kaggle account is not phone-verified. Kaggle silently drops GPU and internet for unverified accounts even when the job requests them.
 - **`409 Conflict` on push**: fixed in `studio.py` by reusing the notebook's `id_no` from `kaggle kernels pull -m`.
 - **Output download blocked**: allow `www.kaggleusercontent.com` on the environment.
+- **Job has internet but no GPU, log shows `torch ...+cpu`**: the notebook got pinned to Kaggle's CPU image (`gcr.io/kaggle-images/python@...`), e.g. after a `--no-run` save. Push once with metadata that has no `docker_image` field plus `--accelerator NvidiaTeslaT4`; `studio.py` never sends `docker_image`. Verified 2026-12-09: 2× Tesla T4 15 GB, torch 2.11 + CUDA 13, Python 3.13, 31 GB RAM.
