@@ -144,13 +144,36 @@ def username() -> str:
     return u
 
 
+def kaggle_python() -> str:
+    """The interpreter the kaggle CLI was installed into (read from its shebang)."""
+    first = Path(kaggle_bin()).read_text(errors="replace").splitlines()[0]
+    if not first.startswith("#!"):
+        raise StudioError("cannot locate the kaggle CLI's Python interpreter")
+    return first[2:].strip().split()[0]
+
+
 def kaggle(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     env = dict(os.environ)
-    env.setdefault("KAGGLE_API_TOKEN", "injected-by-proxy")
-    p = subprocess.run([kaggle_bin(), *args], capture_output=True, text=True, env=env)
+    # Placeholder only: the network proxy replaces the Authorization header with the real token.
+    env.setdefault("KAGGLE_API_TOKEN", "proxy-injected-placeholder-token-0000000000")
+    username()  # fail early with a clear message
+    p = subprocess.run([kaggle_python(), "-I", str(HERE / "kaggle_cli.py"), *args],
+                       capture_output=True, text=True, env=env)
+    p.stdout = "\n".join(l for l in p.stdout.splitlines() if not _is_auth_banner(l))
     if check and p.returncode != 0:
         raise StudioError(f"kaggle {' '.join(args[:2])} failed:\n{(p.stdout + p.stderr).strip()[-2000:]}")
     return p
+
+
+_AUTH_BANNER = ("Authentication required", "First, you will need", "https://www.kaggle.com/account/login",
+                "Recommended: log in", "No token to manage", "kaggle auth login", "If you'd rather not",
+                "https://www.kaggle.com/settings/api", "and supply it to the CLI", "Option A:", "Option B:",
+                "export KAGGLE_API_TOKEN", "Save the token to")
+
+
+def _is_auth_banner(line: str) -> bool:
+    """The package prints a login banner on import, before the wrapper's re-authentication."""
+    return line.strip().startswith(_AUTH_BANNER)
 
 
 def kernel_ref(version: int | None = None) -> str:
