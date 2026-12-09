@@ -219,6 +219,28 @@ def write_kernel_dir(job: dict, job_dir: Path) -> Path:
     return kdir
 
 
+def align_with_server(kdir: Path) -> None:
+    """Reuse the existing notebook's id_no and code file name.
+
+    Pushing a new version of an existing notebook with only the `id` slug returned
+    409 Conflict on Kaggle; pushing with the metadata Kaggle itself returns works.
+    """
+    with tempfile.TemporaryDirectory() as td:
+        p = kaggle("kernels", "pull", kernel_ref(), "-p", td, "-m", check=False)
+        meta_path = Path(td) / "kernel-metadata.json"
+        if p.returncode != 0 or not meta_path.exists():
+            return  # first push: the notebook does not exist yet
+        server = json.loads(meta_path.read_text())
+    meta = json.loads((kdir / "kernel-metadata.json").read_text())
+    if server.get("id_no"):
+        meta["id_no"] = server["id_no"]
+    code_file = server.get("code_file") or meta["code_file"]
+    if code_file != meta["code_file"]:
+        (kdir / meta["code_file"]).rename(kdir / code_file)
+        meta["code_file"] = code_file
+    (kdir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
+
+
 def save_record(job_dir: Path, record: dict) -> None:
     (job_dir / "record.json").write_text(json.dumps(record, indent=2))
     JOBS.mkdir(exist_ok=True)
@@ -330,6 +352,7 @@ def cmd_render(args) -> int:
     state, _ = current_status()
     if state in ("queued", "running"):
         raise StudioError("a render is already queued/running on Kaggle; use `status`, then `fetch`")
+    align_with_server(kdir)
     p = kaggle("kernels", "push", "-p", str(kdir), "--accelerator", ACCELERATOR, "-t", str(GPU_TIMEOUT_S))
     print(p.stdout.strip())
     record["version"] = parse_version(p.stdout + p.stderr)
