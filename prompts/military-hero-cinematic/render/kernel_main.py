@@ -11,7 +11,8 @@ import torch
 from PIL import Image
 S = JOB["spec"]
 def full(shot, kind):
-    body = shot[kind].replace("the man", "the man, " + S["hero"], 1) if shot["hero"] else shot[kind]
+    hero = S["hero_img"] if kind == "img" else S["hero"]
+    body = shot[kind].replace("the man", hero, 1) if shot["hero"] else shot[kind]
     return (body + ", " + S["style"]) if kind == "img" else (body + " " + S["style"].replace("film still", "film"))
 
 def frames_stage():
@@ -25,14 +26,14 @@ def frames_stage():
         rp = S["ref_prompt"].format(hero=S["hero"])
         for k in range(JOB.get("n_ref", 4)):
             g = torch.Generator("cuda").manual_seed(100 + k)
-            pipe(rp, negative_prompt=neg, width=896, height=1152, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0].save(f"{OUT}/ref_{k}.png")
+            pipe(rp, negative_prompt=neg.replace(", studio portrait", ""), width=896, height=1152, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0].save(f"{OUT}/ref_{k}.png")
             log(f"ref_{k}")
         os.rename(f"{OUT}/ref_{JOB.get('ref_pick', 0)}.png", f"{OUT}/ref.png")
     ref = Image.open(f"{OUT}/ref.png").convert("RGB")
     pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models", weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors", image_encoder_folder="models/image_encoder")
     blank = Image.new("RGB", (224, 224), (0, 0, 0))
     for shot in [s for s in S["shots"] if s["id"] in JOB["ids"]]:
-        pipe.set_ip_adapter_scale(JOB.get("ip_scale", 0.55) if shot["hero"] else 0.0)
+        pipe.set_ip_adapter_scale(JOB.get("ip_scale", 0.35) if shot["hero"] else 0.0)
         for k in range(JOB.get("n_take", 1)):
             g = torch.Generator("cuda").manual_seed(1000 + int(shot["id"]) * 10 + k)
             img = pipe(full(shot, "img"), negative_prompt=neg, ip_adapter_image=ref if shot["hero"] else blank,
