@@ -17,5 +17,5 @@ open(os.path.join(d, "main.py"), "w").write(src)
 user = job["user"]
 json.dump({"id": f"{user}/{job['slug']}", "title": job["slug"].replace("-", " "), "code_file": "main.py", "language": "python",
            "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
-           "dataset_sources": [], "kernel_sources": [], "competition_sources": []}, open(os.path.join(d, "kernel-metadata.json"), "w"))
+           "dataset_sources": job.get("datasets", []), "kernel_sources": [], "competition_sources": []}, open(os.path.join(d, "kernel-metadata.json"), "w"))
 subprocess.run(["kaggle", "kernels", "push", "-p", d], check=True)

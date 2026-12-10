@@ -61,7 +61,9 @@ def video_stage():
     pipe.vae.enable_tiling()
     W, H, N = JOB.get("w", 832), JOB.get("h", 480), JOB.get("frames", 97)
     for s in shots:
-        import io; img = Image.open(io.BytesIO(base64.b64decode(JOB["frames_b64"][s["id"]]))).convert("RGB")
+        import io
+        if JOB.get("frames_b64"): img = Image.open(io.BytesIO(base64.b64decode(JOB["frames_b64"][s["id"]]))).convert("RGB")
+        else: img = Image.open(glob.glob(f"/kaggle/input/**/f{s['id']}.jpg", recursive=True)[0]).convert("RGB")
         r = max(W / img.width, H / img.height); img = img.resize((round(img.width * r), round(img.height * r)), Image.LANCZOS)
         l, t = (img.width - W) // 2, (img.height - H) // 2; img = img.crop((l, t, l + W, t + H))
         (pe, pm), (ne, nm) = embs[s["id"]]
