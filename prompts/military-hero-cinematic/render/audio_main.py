@@ -11,12 +11,13 @@ model = MusicgenForConditionalGeneration.from_pretrained("facebook/musicgen-larg
 sr = model.config.audio_encoder.sampling_rate
 parts = [
  "slow epic cinematic orchestral trailer score, intro, soft sustained strings, low taiko drums, deep brass swells, heroic and emotional, 70 bpm, D minor, no vocals",
+ "epic cinematic orchestral trailer score, gentle build, warm strings melody, soft timpani rolls, hopeful horns, 70 bpm, D minor, no vocals",
  "epic cinematic orchestral trailer score building up, driving staccato strings, heavier taiko drums, rising french horns, determined, 70 bpm, D minor, no vocals",
  "epic cinematic orchestral trailer score climax and powerful ending, full orchestra, huge drums, triumphant brass, choir pads, final big hit then ringing silence, 70 bpm, D minor, no vocals",
 ]
-audio, ctx = None, 8 * sr
+audio, ctx = None, 6 * sr   # MusicGen holds ~1500 tokens (30 s): 6 s prompt + 24 s new
 for i, text in enumerate(parts):
-    kw = dict(do_sample=True, guidance_scale=3.0, max_new_tokens=int(50 * (36 if i else 34)))
+    kw = dict(do_sample=True, guidance_scale=3.0, max_new_tokens=1200 if i else 1500)
     if audio is None:
         inp = proc(text=[text], padding=True, return_tensors="pt").to("cuda")
     else:
