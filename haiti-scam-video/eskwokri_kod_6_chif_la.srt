@@ -1,0 +1,252 @@
+1
+00:00:00,660 --> 00:00:05,456
+Nan dènye tan sa yo, m ap gade plizyè jounal kote plizyè Ameriken rive pèdi plizyè
+
+2
+00:00:05,456 --> 00:00:06,099
+milye dola.
+
+3
+00:00:06,240 --> 00:00:10,221
+Skèm sa a vreman popilè Ozetazini, e ou menm ki se Ayisyen, li fasil pou w tonbe
+
+4
+00:00:10,221 --> 00:00:10,619
+ladan l.
+
+5
+00:00:10,839 --> 00:00:14,000
+Annou gade videyo sa a, m pral eksplike nou kisa nou kapab fè pou nou pwoteje nou,
+
+6
+00:00:14,000 --> 00:00:18,079
+ak kòman moun tonbe nan skèm sa a, pou nou pa tonbe ladan l.
+
+7
+00:00:18,179 --> 00:00:19,699
+Donk, kisa skèm sa a ye?
+
+8
+00:00:20,350 --> 00:00:25,420
+Nan dènye ane sa yo, akoz data leak ki genyen yo, kote yo pirate yon bank, yon
+
+9
+00:00:25,420 --> 00:00:28,410
+sistèm telefòn oswa yon lòt konpayi Ozetazini,
+
+10
+00:00:28,470 --> 00:00:34,289
+pirat yo vin gen aksè ak yon pakèt done: pa egzanp imèl nou, nimewo nou, modpas, e
+
+11
+00:00:34,289 --> 00:00:36,490
+menm kat dènye chif sosyal nou.
+
+12
+00:00:36,570 --> 00:00:41,554
+Donk kisa pirat yo eseye fè? Yo eseye pran enfòmasyon sa yo pou y al konekte sou kèk
+
+13
+00:00:41,554 --> 00:00:43,750
+kont bank ki vreman popilè Ozetazini.
+
+14
+00:00:43,810 --> 00:00:53,670
+Pa egzanp JP Morgan Chase, Wells Fargo, Bank of America, avèk yon pil lòt bank ankò.
+
+15
+00:00:53,770 --> 00:00:59,024
+Malerezman, gen moun ki itilize menm enfòmasyon sa yo pou plizyè kont, se sa ki fè
+
+16
+00:00:59,024 --> 00:01:00,370
+li vin vreman sansib,
+
+17
+00:01:00,430 --> 00:01:03,410
+e se sa ki fè yo vin gen aksè pou yo pirate kont moun yo.
+
+18
+00:01:03,509 --> 00:01:09,769
+Men, kote yo bloke 100%, se paske anpil bank gen yon sistèm sekirite: lè yo eseye
+
+19
+00:01:09,769 --> 00:01:10,310
+konekte
+
+20
+00:01:10,330 --> 00:01:13,430
+sou yon lòt aparèy, yo toujou voye yon kòd 6 chif ba ou.
+
+21
+00:01:13,509 --> 00:01:18,729
+Kisa pirat yo eseye fè? Yo rele ou. Yo ba ou non konplè ou, yo ba ou dat nesans ou,
+
+22
+00:01:18,849 --> 00:01:22,050
+yo ba ou kat dènye chif sosyal ou, yon fason pou yo ka pran konfyans ou.
+
+23
+00:01:22,150 --> 00:01:24,550
+Yo pa menm mande w enfòmasyon sa yo. Yo rele ou, pa egzanp, yo di:
+
+24
+00:01:24,629 --> 00:01:30,669
+« Nou se JP Morgan. Ou rele entèl entèl, sa se nimewo telefòn ou, sa se sosyal ou,
+
+25
+00:01:30,830 --> 00:01:34,150
+sa se tèl bagay, tèl bagay. » Yo eseye konvenk ou, ok?
+
+26
+00:01:34,309 --> 00:01:37,350
+E pi apre, yo di w ke pou yo sekirize kont ou an,
+
+27
+00:01:37,489 --> 00:01:40,889
+paske yo wè gen yon moun ki eseye antre sou kont ou an,
+
+28
+00:01:40,909 --> 00:01:46,151
+yo pral eseye antre sou li, e yo pral voye yon kòd 6 chif ba ou pou w ka ba yo aksè
+
+29
+00:01:46,151 --> 00:01:46,529
+ak li.
+
+30
+00:01:46,549 --> 00:01:50,029
+Ou menm menm, ou wè yo gen tout enfòmasyon sa yo ke ou pa menm ba yo.
+
+31
+00:01:50,229 --> 00:01:55,009
+Donk ou menm, kisa k pase? Lè yo rele, yo di w: « Se Chase ki rele,
+
+32
+00:01:55,049 --> 00:01:58,649
+ou se tèl e tèl, dat nesans ou se tèl bagay », yo ba w menm sosyal ou.
+
+33
+00:01:58,669 --> 00:02:02,909
+Donk ou vin gen konfyans ke se bank la vre, e se la yo pral mande w kòd 6 chif la.
+
+34
+00:02:02,969 --> 00:02:06,749
+E byen, a la minit ou ba yo kòd 6 chif sa a, se la vre yo pral vide kont bank ou.
+
+35
+00:02:06,769 --> 00:02:09,769
+Donk se konsa yo fè l: yo deja gen tout done yo,
+
+36
+00:02:09,809 --> 00:02:13,409
+sèl sa k manke yo se kòd la, pou yo monte sou kont la.
+
+37
+00:02:13,449 --> 00:02:18,364
+E byen, se la yo pral rive fè sa yo vle: vole lajan, fè Zelle, oswa fè tout
+
+38
+00:02:18,364 --> 00:02:21,509
+tranzaksyon yo kapab fè, achte kripto, elatriye.
+
+39
+00:02:21,529 --> 00:02:23,329
+M ap re-di nou sa ankò, guys: be careful.
+
+40
+00:02:23,369 --> 00:02:26,409
+Si nou wè yon bank rele nou, nou gen yon sèl bagay pou nou fè:
+
+41
+00:02:26,869 --> 00:02:30,109
+rakwoche nan figi yo. Nenpòt bank la, rakwoche nan figi yo.
+
+42
+00:02:30,149 --> 00:02:34,209
+E pi nou menm rele yo back. Lè n ap rele yo back, ale nan do kat debi nou an,
+
+43
+00:02:34,249 --> 00:02:38,249
+do kat kredi nou an, n ap wè nimewo bank la. Rele l pèsonèlman.
+
+44
+00:02:38,289 --> 00:02:42,569
+Paske toujou sonje: bank Ozetazini, sitou, pa rele moun.
+
+45
+00:02:42,589 --> 00:02:45,609
+Bank Ozetazini pa voye kòd bay moun konsa.
+
+46
+00:02:45,849 --> 00:02:49,169
+Yo ka voye yon kòd ba ou pou yo verifye si se ou menm vre,
+
+47
+00:02:49,209 --> 00:02:52,789
+si toutfwa, e sèlman si, se ou menm ki rele yo.
+
+48
+00:02:52,829 --> 00:02:56,737
+Pa egzanp, mwen menm, mwen gen Chase. Lè m gen yon pwoblèm, m rele yo, yo konn poze
+
+49
+00:02:56,737 --> 00:02:57,349
+m kèk kesyon,
+
+50
+00:02:57,369 --> 00:03:02,990
+pa egzanp pou m bay dat nesans mwen, kat dènye chif kat debi mwen, oswa kat dènye
+
+51
+00:03:02,990 --> 00:03:04,169
+chif sosyal mwen.
+
+52
+00:03:04,209 --> 00:03:07,609
+E anpil fwa, yo konn voye yon kòd verifikasyon sou telefòn mwen.
+
+53
+00:03:07,629 --> 00:03:11,989
+La, se mwen menm ki rele yo pou m rezoud yon pwoblèm, donk yo bezwen asire yo ke se
+
+54
+00:03:11,989 --> 00:03:12,829
+avè m y ap pale.
+
+55
+00:03:12,869 --> 00:03:17,729
+Donk m ap re-di nou sa ankò, guys: bank pa rele nou pou mande nou PIN.
+
+56
+00:03:17,749 --> 00:03:22,343
+Depi nou wè yon bank rele nou, menm si nou wè se non bank la ki monte nan telefòn
+
+57
+00:03:22,343 --> 00:03:22,569
+nan,
+
+58
+00:03:23,629 --> 00:03:26,369
+rakwoche. Pa bay okenn enfòmasyon pèsonèl nan telefòn.
+
+59
+00:03:26,409 --> 00:03:31,289
+De preferans, ale nan bank la, ale verifye sa yo di nou,
+
+60
+00:03:31,329 --> 00:03:35,909
+oswa gade dèyè kat nou, rele yo nou menm, pou n konfime si se yo menm vre.
+
+61
+00:03:35,929 --> 00:03:39,489
+Paske jodi a yo itilize sa, e li mache sou anpil moun,
+
+62
+00:03:39,509 --> 00:03:42,889
+paske yo deja gen tout enfòmasyon yo. Se sèlman kòd la yo bezwen.
+
+63
+00:03:42,909 --> 00:03:44,829
+Be careful, guys. Lajan pa fèt fasil.
+
