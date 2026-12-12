@@ -1,0 +1,828 @@
+{
+"words": [
+{
+"w": "Respect",
+"s": 0.525,
+"e": 1.1,
+"sent": 0,
+"num": false
+},
+{
+"w": "is",
+"s": 1.1,
+"e": 1.25,
+"sent": 0,
+"num": false
+},
+{
+"w": "not",
+"s": 1.25,
+"e": 1.587,
+"sent": 0,
+"num": false
+},
+{
+"w": "begged",
+"s": 1.587,
+"e": 2.038,
+"sent": 0,
+"num": false
+},
+{
+"w": "for",
+"s": 2.038,
+"e": 2.825,
+"sent": 0,
+"num": false
+},
+{
+"w": "It",
+"s": 3.925,
+"e": 4.05,
+"sent": 1,
+"num": false
+},
+{
+"w": "is",
+"s": 4.05,
+"e": 4.188,
+"sent": 1,
+"num": false
+},
+{
+"w": "spoken",
+"s": 4.188,
+"e": 4.7,
+"sent": 1,
+"num": false
+},
+{
+"w": "into",
+"s": 4.7,
+"e": 5.075,
+"sent": 1,
+"num": false
+},
+{
+"w": "existence",
+"s": 5.075,
+"e": 6.45,
+"sent": 1,
+"num": false
+},
+{
+"w": "Nine",
+"s": 7.425,
+"e": 7.85,
+"sent": 2,
+"num": false
+},
+{
+"w": "phrases",
+"s": 7.85,
+"e": 8.7,
+"sent": 2,
+"num": false
+},
+{
+"w": "One",
+"s": 9.7,
+"e": 9.925,
+"sent": 3,
+"num": true
+},
+{
+"w": "I",
+"s": 9.963,
+"e": 10.062,
+"sent": 3,
+"num": true
+},
+{
+"w": "understand",
+"s": 10.062,
+"e": 10.775,
+"sent": 3,
+"num": true
+},
+{
+"w": "but",
+"s": 10.812,
+"e": 10.95,
+"sent": 3,
+"num": true
+},
+{
+"w": "my",
+"s": 10.95,
+"e": 11.138,
+"sent": 3,
+"num": true
+},
+{
+"w": "answer",
+"s": 11.138,
+"e": 11.575,
+"sent": 3,
+"num": true
+},
+{
+"w": "is",
+"s": 11.575,
+"e": 11.7,
+"sent": 3,
+"num": true
+},
+{
+"w": "still",
+"s": 11.7,
+"e": 12.0,
+"sent": 3,
+"num": true
+},
+{
+"w": "no",
+"s": 12.0,
+"e": 12.975,
+"sent": 3,
+"num": true
+},
+{
+"w": "Two",
+"s": 14.175,
+"e": 14.5,
+"sent": 4,
+"num": true
+},
+{
+"w": "I",
+"s": 14.575,
+"e": 14.725,
+"sent": 4,
+"num": true
+},
+{
+"w": "will",
+"s": 14.725,
+"e": 14.9,
+"sent": 4,
+"num": true
+},
+{
+"w": "not",
+"s": 14.9,
+"e": 15.15,
+"sent": 4,
+"num": true
+},
+{
+"w": "repeat",
+"s": 15.15,
+"e": 15.525,
+"sent": 4,
+"num": true
+},
+{
+"w": "myself",
+"s": 15.525,
+"e": 16.7,
+"sent": 4,
+"num": true
+},
+{
+"w": "Three",
+"s": 17.9,
+"e": 18.25,
+"sent": 5,
+"num": true
+},
+{
+"w": "that",
+"s": 18.3,
+"e": 18.55,
+"sent": 5,
+"num": true
+},
+{
+"w": "does",
+"s": 18.55,
+"e": 18.75,
+"sent": 5,
+"num": true
+},
+{
+"w": "not",
+"s": 18.75,
+"e": 19.05,
+"sent": 5,
+"num": true
+},
+{
+"w": "work",
+"s": 19.05,
+"e": 19.325,
+"sent": 5,
+"num": true
+},
+{
+"w": "for",
+"s": 19.325,
+"e": 19.525,
+"sent": 5,
+"num": true
+},
+{
+"w": "me",
+"s": 19.525,
+"e": 20.325,
+"sent": 5,
+"num": true
+},
+{
+"w": "Four",
+"s": 21.55,
+"e": 21.925,
+"sent": 6,
+"num": true
+},
+{
+"w": "I",
+"s": 21.975,
+"e": 22.125,
+"sent": 6,
+"num": true
+},
+{
+"w": "need",
+"s": 22.125,
+"e": 22.363,
+"sent": 6,
+"num": true
+},
+{
+"w": "time",
+"s": 22.363,
+"e": 22.725,
+"sent": 6,
+"num": true
+},
+{
+"w": "to",
+"s": 22.725,
+"e": 22.863,
+"sent": 6,
+"num": true
+},
+{
+"w": "think",
+"s": 22.863,
+"e": 23.175,
+"sent": 6,
+"num": true
+},
+{
+"w": "before",
+"s": 23.175,
+"e": 23.575,
+"sent": 6,
+"num": true
+},
+{
+"w": "I",
+"s": 23.575,
+"e": 23.725,
+"sent": 6,
+"num": true
+},
+{
+"w": "answer",
+"s": 23.725,
+"e": 24.775,
+"sent": 6,
+"num": true
+},
+{
+"w": "Five",
+"s": 26.0,
+"e": 26.375,
+"sent": 7,
+"num": true
+},
+{
+"w": "I",
+"s": 26.413,
+"e": 26.55,
+"sent": 7,
+"num": true
+},
+{
+"w": "hear",
+"s": 26.55,
+"e": 26.813,
+"sent": 7,
+"num": true
+},
+{
+"w": "you",
+"s": 26.813,
+"e": 27.075,
+"sent": 7,
+"num": true
+},
+{
+"w": "and",
+"s": 27.15,
+"e": 27.275,
+"sent": 7,
+"num": true
+},
+{
+"w": "I",
+"s": 27.275,
+"e": 27.425,
+"sent": 7,
+"num": true
+},
+{
+"w": "disagree",
+"s": 27.425,
+"e": 28.725,
+"sent": 7,
+"num": true
+},
+{
+"w": "Six",
+"s": 29.975,
+"e": 30.3,
+"sent": 8,
+"num": true
+},
+{
+"w": "my",
+"s": 30.338,
+"e": 30.513,
+"sent": 8,
+"num": true
+},
+{
+"w": "time",
+"s": 30.513,
+"e": 30.9,
+"sent": 8,
+"num": true
+},
+{
+"w": "is",
+"s": 30.9,
+"e": 31.05,
+"sent": 8,
+"num": true
+},
+{
+"w": "not",
+"s": 31.05,
+"e": 31.375,
+"sent": 8,
+"num": true
+},
+{
+"w": "free",
+"s": 31.375,
+"e": 32.325,
+"sent": 8,
+"num": true
+},
+{
+"w": "Seven",
+"s": 33.6,
+"e": 33.975,
+"sent": 9,
+"num": true
+},
+{
+"w": "I",
+"s": 34.013,
+"e": 34.125,
+"sent": 9,
+"num": true
+},
+{
+"w": "do",
+"s": 34.125,
+"e": 34.25,
+"sent": 9,
+"num": true
+},
+{
+"w": "not",
+"s": 34.25,
+"e": 34.475,
+"sent": 9,
+"num": true
+},
+{
+"w": "explain",
+"s": 34.475,
+"e": 35.05,
+"sent": 9,
+"num": true
+},
+{
+"w": "my",
+"s": 35.05,
+"e": 35.225,
+"sent": 9,
+"num": true
+},
+{
+"w": "boundaries",
+"s": 35.225,
+"e": 36.5,
+"sent": 9,
+"num": true
+},
+{
+"w": "Eight",
+"s": 37.675,
+"e": 37.825,
+"sent": 10,
+"num": true
+},
+{
+"w": "if",
+"s": 37.862,
+"e": 37.962,
+"sent": 10,
+"num": true
+},
+{
+"w": "it",
+"s": 37.962,
+"e": 38.075,
+"sent": 10,
+"num": true
+},
+{
+"w": "costs",
+"s": 38.075,
+"e": 38.475,
+"sent": 10,
+"num": true
+},
+{
+"w": "my",
+"s": 38.475,
+"e": 38.688,
+"sent": 10,
+"num": true
+},
+{
+"w": "peace",
+"s": 38.688,
+"e": 39.125,
+"sent": 10,
+"num": true
+},
+{
+"w": "it",
+"s": 39.2,
+"e": 39.3,
+"sent": 10,
+"num": true
+},
+{
+"w": "is",
+"s": 39.3,
+"e": 39.462,
+"sent": 10,
+"num": true
+},
+{
+"w": "too",
+"s": 39.462,
+"e": 39.675,
+"sent": 10,
+"num": true
+},
+{
+"w": "expensive",
+"s": 39.675,
+"e": 41.1,
+"sent": 10,
+"num": true
+},
+{
+"w": "Nine",
+"s": 42.3,
+"e": 42.625,
+"sent": 11,
+"num": true
+},
+{
+"w": "I",
+"s": 42.662,
+"e": 42.8,
+"sent": 11,
+"num": true
+},
+{
+"w": "wish",
+"s": 42.8,
+"e": 43.0,
+"sent": 11,
+"num": true
+},
+{
+"w": "you",
+"s": 43.0,
+"e": 43.162,
+"sent": 11,
+"num": true
+},
+{
+"w": "well",
+"s": 43.162,
+"e": 43.55,
+"sent": 11,
+"num": true
+},
+{
+"w": "from",
+"s": 43.625,
+"e": 43.787,
+"sent": 11,
+"num": true
+},
+{
+"w": "a",
+"s": 43.787,
+"e": 43.875,
+"sent": 11,
+"num": true
+},
+{
+"w": "distance",
+"s": 43.875,
+"e": 45.1,
+"sent": 11,
+"num": true
+},
+{
+"w": "Say",
+"s": 46.05,
+"e": 46.325,
+"sent": 12,
+"num": false
+},
+{
+"w": "them",
+"s": 46.325,
+"e": 46.675,
+"sent": 12,
+"num": false
+},
+{
+"w": "calmly",
+"s": 46.675,
+"e": 47.475,
+"sent": 12,
+"num": false
+},
+{
+"w": "Say",
+"s": 48.275,
+"e": 48.462,
+"sent": 13,
+"num": false
+},
+{
+"w": "them",
+"s": 48.462,
+"e": 48.662,
+"sent": 13,
+"num": false
+},
+{
+"w": "once",
+"s": 48.662,
+"e": 49.1,
+"sent": 13,
+"num": false
+},
+{
+"w": "and",
+"s": 49.15,
+"e": 49.3,
+"sent": 13,
+"num": false
+},
+{
+"w": "mean",
+"s": 49.3,
+"e": 49.625,
+"sent": 13,
+"num": false
+},
+{
+"w": "them",
+"s": 49.625,
+"e": 50.45,
+"sent": 13,
+"num": false
+},
+{
+"w": "Respect",
+"s": 51.35,
+"e": 51.825,
+"sent": 14,
+"num": false
+},
+{
+"w": "grows",
+"s": 51.825,
+"e": 52.237,
+"sent": 14,
+"num": false
+},
+{
+"w": "in",
+"s": 52.237,
+"e": 52.312,
+"sent": 14,
+"num": false
+},
+{
+"w": "the",
+"s": 52.312,
+"e": 52.4,
+"sent": 14,
+"num": false
+},
+{
+"w": "space",
+"s": 52.4,
+"e": 52.775,
+"sent": 14,
+"num": false
+},
+{
+"w": "you",
+"s": 52.775,
+"e": 52.925,
+"sent": 14,
+"num": false
+},
+{
+"w": "protect",
+"s": 52.925,
+"e": 53.625,
+"sent": 14,
+"num": false
+},
+{
+"w": "and",
+"s": 53.725,
+"e": 53.837,
+"sent": 14,
+"num": false
+},
+{
+"w": "the",
+"s": 53.837,
+"e": 53.925,
+"sent": 14,
+"num": false
+},
+{
+"w": "people",
+"s": 53.925,
+"e": 54.262,
+"sent": 14,
+"num": false
+},
+{
+"w": "who",
+"s": 54.262,
+"e": 54.4,
+"sent": 14,
+"num": false
+},
+{
+"w": "matter",
+"s": 54.4,
+"e": 54.8,
+"sent": 14,
+"num": false
+},
+{
+"w": "will",
+"s": 54.8,
+"e": 54.975,
+"sent": 14,
+"num": false
+},
+{
+"w": "hear",
+"s": 54.975,
+"e": 55.2,
+"sent": 14,
+"num": false
+},
+{
+"w": "you",
+"s": 55.2,
+"e": 55.35,
+"sent": 14,
+"num": false
+},
+{
+"w": "the",
+"s": 55.35,
+"e": 55.487,
+"sent": 14,
+"num": false
+},
+{
+"w": "first",
+"s": 55.487,
+"e": 55.825,
+"sent": 14,
+"num": false
+},
+{
+"w": "time",
+"s": 55.825,
+"e": 56.9,
+"sent": 14,
+"num": false
+},
+{
+"w": "Then",
+"s": 57.8,
+"e": 58.012,
+"sent": 15,
+"num": false
+},
+{
+"w": "watch",
+"s": 58.012,
+"e": 58.4,
+"sent": 15,
+"num": false
+},
+{
+"w": "how",
+"s": 58.4,
+"e": 58.575,
+"sent": 15,
+"num": false
+},
+{
+"w": "people",
+"s": 58.575,
+"e": 58.95,
+"sent": 15,
+"num": false
+},
+{
+"w": "start",
+"s": 58.95,
+"e": 59.312,
+"sent": 15,
+"num": false
+},
+{
+"w": "treating",
+"s": 59.312,
+"e": 59.762,
+"sent": 15,
+"num": false
+},
+{
+"w": "you",
+"s": 59.762,
+"e": 60.55,
+"sent": 15,
+"num": false
+}
+],
+"sents": [
+"Respect is not begged for.",
+" It is spoken into existence.",
+" Nine phrases.",
+" One, I understand, but my answer is still no.",
+" Two, I will not repeat myself.",
+" Three, that does not work for me.",
+" Four, I need time to think before I answer.",
+" Five, I hear you, and I disagree.",
+" Six, my time is not free.",
+" Seven, I do not explain my boundaries.",
+" Eight, if it costs my peace, it is too expensive.",
+" Nine, I wish you well, from a distance.",
+" Say them calmly.",
+" Say them once, and mean them.",
+" Respect grows in the space you protect, and the people who matter will hear you the first time.",
+" Then watch how people start treating you."
+],
+"dur": 61.27499999999998
+}
