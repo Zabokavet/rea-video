@@ -344,7 +344,7 @@ class Video:
             for fs in range(160, 70, -6):
                 F = ImageFont.truetype(F_BLACK, fs)
                 lines = wrap(self.hook, F, 960, d)
-                if len(lines) <= 3: break
+                if len(lines) <= 3 and max(d.textlength(l, font=F) for l in lines) <= 1000: break
             lh = fs * 1.12; y = 600 - (len(lines) - 1) * lh / 2
             for i, ln in enumerate(lines):
                 col = rgba(self.world.accent) if i == len(lines) - 1 and len(lines) > 1 else (255, 255, 255, 255)
@@ -367,7 +367,7 @@ class Video:
             for fs in range(140, 60, -6):
                 F = ImageFont.truetype(F_BLACK, fs)
                 lines = wrap(self.end_text, F, 950, d)
-                if len(lines) * fs * 1.2 < 900 and len(lines) <= 6: break
+                if len(lines) * fs * 1.2 < 900 and len(lines) <= 6 and max(d.textlength(l, font=F) for l in lines) <= 980: break
             lh = fs * 1.2; y = 820 - (len(lines) - 1) * lh / 2
             half = len(lines) // 2
             for i, ln in enumerate(lines):
