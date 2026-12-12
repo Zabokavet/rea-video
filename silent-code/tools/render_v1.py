@@ -659,7 +659,7 @@ def frame(fi):
 
 def render(start, end, out):
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-tune", "film", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     for fi in range(start, end):
         p.stdin.write(frame(fi).tobytes())
     p.stdin.close(); p.wait()
