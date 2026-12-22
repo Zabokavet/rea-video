@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "color-script": {
+      "commit": "b3d96caaf90729f086ce8bfa96654f40fd98e4e5",
+      "computedHash": "15feab6460de39bbfc8a84980b4199be70207fadb151f7f54dffd898eb381e38",
+      "skillPath": "skills/color-script/SKILL.md",
+      "source": "Benitoow/cinema-skills",
+      "sourceType": "github"
+    },
+    "cut-list": {
+      "commit": "b3d96caaf90729f086ce8bfa96654f40fd98e4e5",
+      "computedHash": "000241eb4a2a87319d93982316eadbee9bf784f20ccb6e71c147fff02d989b41",
+      "skillPath": "skills/cut-list/SKILL.md",
+      "source": "Benitoow/cinema-skills",
+      "sourceType": "github"
+    },
+    "export-checklist": {
+      "commit": "b3d96caaf90729f086ce8bfa96654f40fd98e4e5",
+      "computedHash": "3c9e3998c58e5fc7e5e177ee53c2af6ac8a9b30b4841834838c335bc6d5ac6bc",
+      "skillPath": "skills/export-checklist/SKILL.md",
+      "source": "Benitoow/cinema-skills",
+      "sourceType": "github"
+    },
+    "scene-breakdown": {
+      "commit": "b3d96caaf90729f086ce8bfa96654f40fd98e4e5",
+      "computedHash": "3cbf95ebdd4816d1134d84a91fddc62ded2f7b7adfc98cf8c384af9e63ebe12c",
+      "skillPath": "skills/scene-breakdown/SKILL.md",
+      "source": "Benitoow/cinema-skills",
+      "sourceType": "github"
+    },
+    "shot-list": {
+      "commit": "b3d96caaf90729f086ce8bfa96654f40fd98e4e5",
+      "computedHash": "d80fa2fa367c186ca5108d2aa78af256de00ede80bc1f2ddad6942d3fea85626",
+      "skillPath": "skills/shot-list/SKILL.md",
+      "source": "Benitoow/cinema-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
