@@ -29,7 +29,7 @@ export function mark(x,cx,cy,s,o={}){x.save();x.translate(cx,cy);x.scale(s/100,s
  if(!o.bare){const g=x.createLinearGradient(-50,-50,50,50);g.addColorStop(0,'#16345f');g.addColorStop(1,'#081426');x.fillStyle=g;x.beginPath();x.arc(0,0,50,0,7);x.fill();x.lineWidth=5;x.strokeStyle=C.gold;x.beginPath();x.arc(0,0,46,0,7);x.stroke()}
  x.fillStyle=o.a||C.white;x.beginPath();x.roundRect(-25,-27,12,54,3);x.fill();
  x.beginPath();x.moveTo(-8,3);x.lineTo(1,-6);x.lineTo(25,20);x.lineTo(25,27);x.lineTo(14,27);x.closePath();x.fill();
- x.fillStyle=o.b||C.gold;x.beginPath();x.moveTo(-8,3);x.lineTo(-8,-12);x.lineTo(10,-29.5+4);x.lineTo(3,-32);x.lineTo(29,-32);x.lineTo(29,-6);x.lineTo(21.5,-14);x.lineTo(1,6);x.lineTo(-3,7);x.closePath();x.fill();x.restore()}
+ x.fillStyle=o.b||C.gold;x.beginPath();x.moveTo(-8,3);x.lineTo(-8,-12);x.lineTo(10,-29.5+4);x.lineTo(3,-32);x.lineTo(29,-32);x.lineTo(29,-6);x.lineTo(21.5,-14);x.lineTo(1,6);x.closePath();x.fill();x.restore()}
 export function markShapes(){const s=(pts)=>{const h=new THREE.Shape();pts.forEach(([a,b],i)=>i?h.lineTo(a/100,-b/100):h.moveTo(a/100,-b/100));return h};
  return[s([[-25,-27],[-13,-27],[-13,27],[-25,27]]),s([[-8,3],[1,-6],[25,20],[25,27],[14,27]]),s([[-8,3],[-8,-12],[10,-25.5],[3,-32],[29,-32],[29,-6],[21.5,-14],[1,6]])]}
 export function logoCoin(p,R=1){const g=grp(p);const d=cyl(R,R,.16*R,mat('#05122b',.1,.85,{envMapIntensity:.5}),0,0,0,g,72);d.rotation.x=Math.PI/2;mesh(new THREE.TorusGeometry(R*.95,.07*R,18,80),M.gold(),0,0,0,g);
