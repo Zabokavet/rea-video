@@ -1,11 +1,13 @@
 # KONPRANN LAJAN: Episode 01 pilot
 
-Status: **DRAFT**. The narration uses `facebook/mms-tts-hat` (CC-BY-NC 4.0, non-commercial), approved by the owner
-for the draft only. Replace it with the Google AI Studio voice before publishing. Episodes 02-09 wait for pilot approval.
+Status: **DRAFT v2**. Narration: OmniVoice (`k2-fsa/OmniVoice`, weights CC-BY-NC, **non-commercial**), language `Haitian`,
+modelled on a narrator clip from `davidguzmanr/open-bible-resources` (Haitian Creole, test row 591). The first MMS voice was
+rejected by the owner. Episodes 02-09 wait for pilot approval.
 
 | Step | Command | Output |
 |---|---|---|
-| Draft voice | `tts_draft_mms.py gen K N DIR` (K = 0..N-1), then `join DIR` | `audio/narration_raw.wav`, `audio/timing.json` |
+| Voice takes | `OmniVoice.generate(text, language="Haitian", ref_audio, ref_text)` on a GPU, 3 seeds per sentence; best takes in `audio/takes/` | `audio/takes/*.wav`, `takes.json` (word times) |
+| Join voice | `voice_join.py` | `audio/narration_raw.wav`, `audio/timing.json` |
 | Bundle | `NODE_PATH=<node_modules with three, esbuild, opentype.js@1.3.4> ./build.sh` | `out/bundle.js` |
 | Cues | `node render.js meta` | `audio/cues.json` |
 | Music, SFX, mix | `sound.py` | `audio/mix.wav`, `audio/subtitles_ht.srt` |
