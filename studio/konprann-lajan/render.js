@@ -1,0 +1,10 @@
+// node render.js still t1,t2,.. DIR | meta | part A B FILE  (frames [A,B) at 30fps)
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+(async()=>{const [cmd,a,b,f]=process.argv.slice(2);const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];if(u=='/favicon.ico'){r.writeHead(204);return r.end()}const p=path.join(__dirname,u=='/'?'src/index.html':u);fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':p.endsWith('.js')?'text/javascript':p.endsWith('.html')?'text/html':'application/octet-stream'});r.end(d)})}).listen(0);
+const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await br.newPage({viewport:{width:1080,height:1920}});let bad=0;p.on('pageerror',e=>{bad=1;console.error('ERR',e.message)});p.on('console',m=>m.type()=='error'&&console.error('CON',m.text()));
+await p.goto('http://localhost:'+srv.address().port);await p.waitForFunction('window.ready',null,{timeout:25000});
+const grab=t=>p.evaluate(t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.96).slice(23)},t).then(s=>Buffer.from(s,'base64'));
+if(cmd=='meta'){const m=await p.evaluate(()=>({dur:DUR,cues:CUES,subs:SUBS,scenes:SCN}));fs.writeFileSync(__dirname+'/audio/cues.json',JSON.stringify(m));console.log(m.dur,m.cues.length,JSON.stringify(m.scenes));}
+if(cmd=='still'){for(const t of a.split(',')){const s=Date.now();fs.writeFileSync(`${b}/${(+t).toFixed(2).padStart(5,'0')}.jpg`,await grab(+t));console.log(t,Date.now()-s,'ms')}}
+if(cmd=='part'){const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-threads','1','-crf','12','-vf','scale=out_range=tv:out_color_matrix=bt709','-pix_fmt','yuv420p',f],{stdio:['pipe','inherit','inherit']});for(let i=+a;i<+b;i++){const d=await grab(i/30);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('done',a,b)}
+await br.close();srv.close();process.exit(bad)})()
