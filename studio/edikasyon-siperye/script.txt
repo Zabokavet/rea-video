@@ -1,0 +1,78 @@
+# {display|spoken} marks words read differently from how they are written. One line = one voice take. "== id" starts a scene.
+== s1
+Imajine yon peyi ki gen prèske {200|de san} enstitisyon edikasyon siperyè sou lis ministè li, pandan peyi vwazen li a gen {57|senkannsèt} sèlman…
+Men, malgre sa, anpil jèn nan premye peyi a ap travèse fwontyè pou al chèche diplòm, fòmasyon ak opòtinite nan dezyèm peyi a.
+Epi, gen yon lòt kontradiksyon: nan plizyè sektè pwofesyonèl, nou kontinye ap poze kesyon sou plas pwofesyonèl ayisyen yo nan mache travay peyi vwazen an.
+Kijan nou rive nan sitiyasyon sa a?
+Èske se kantite enstitisyon ki enpòtan, oswa se kalite sa yo ap bay la?
+Rete avèk mwen, paske chif yo kapab fè nou reflechi.
+== s2
+Bonjou tout moun.
+Jodi a, mwen vle nou fè yon ti egzèsis konparezon ant Ayiti ak Repiblik Dominikèn.
+Men, se pa yon konparezon pou nou joure youn lòt, ni pou nou deklare yon pèp siperyè pase yon lòt.
+Se yon konparezon sou edikasyon, fòmasyon pwofesyonèl, kapasite sistèm inivèsitè yo ak plas diplome yo nan ekonomi an.
+Paske gen yon kesyon fondamantal nou dwe poze tèt nou:
+èske yon peyi ki gen anpil inivèsite otomatikman gen yon pi bon sistèm edikasyon?
+== s3
+Dapre lis Direksyon Edikasyon Siperyè ak Rechèch Syantifik, {DESRS|de e ès èr ès}, ki nan {MENFP|èm e èn èf pe},
+dokiman {2024|de mil vennkat} la klase {199|san katrevendisnèf} enstitisyon edikasyon siperyè ann Ayiti.
+Nan total sa a, gen {23|venntwa} inite akademik Inivèsite Leta Ayiti, {10|dis} Inivèsite Piblik nan Rejyon yo,
+{158|san senkantwit} enstitisyon prive ak {8|uit} enstitisyon ki asosye ak lòt ministè.
+== s4
+Bò kote pa li, dapre done Ministè Edikasyon Siperyè, Syans ak Teknoloji Repiblik Dominikèn nan, {MESCyT|mèsit},
+peyi a te konte {57|senkannsèt} enstitisyon edikasyon siperyè: {14|katòz} piblik ak {43|karanntwa} prive.
+Men, ann fè yon presizyon: {199|san katrevendisnèf} pa vle di Ayiti gen {199|san katrevendisnèf} inivèsite.
+Se yon total ki gen ladan plizyè kategori enstitisyon edikasyon siperyè.
+== s5
+Kounye a, men kesyon ki pi enpòtan an: si nou gen yon kantite enstitisyon konsa,
+poukisa anpil jèn Ayisyen kontinye chwazi Repiblik Dominikèn pou yo fè etid siperyè yo?
+Poukisa gen paran ki oblije depanse lajan yo pou voye pitit yo etidye lòt bò fwontyè a?
+== s6
+Èske se paske yo jwenn plis laboratwa? Plis ekipman? Plis estaj?
+Plis disiplin akademik? Plis posiblite pou yo jwenn travay apre yo fin etidye?
+Oswa èske se paske gen pwoblèm nan sistèm edikasyon siperyè ayisyen an ki fè etidyan yo pèdi konfyans?
+Se la nou dwe kòmanse reflechi.
+Paske kantite enstitisyon nou genyen sou papye pa sifi.
+Nou bezwen konnen ki kalite fòmasyon yo bay, ki kalifikasyon pwofesè yo genyen, ki ekipman etidyan yo disponib,
+epi si diplòm yo prepare moun yo pou reyalite mache travay la.
+== s7
+Ann antre pi fon toujou.
+Nan domèn konstriksyon, jeni sivil, enfrastrikti, teknoloji ak lòt sektè espesyalize, nou dwe poze yon kesyon:
+ki kantite pwofesyonèl ayisyen ki rive jwenn plas yo merite nan mache travay rejyon an?
+Poukisa nou pa gen ase done piblik ki pèmèt nou konpare kantite enjenyè ayisyen ak dominiken
+ki okipe pòs teknik ak responsablite nan gwo pwojè yo?
+Èske se yon pwoblèm konpetans? Rekonesans diplòm? Eksperyans pwofesyonèl?
+Rezo travay? Oswa se yon konbinezon plizyè faktè?
+Nou pa dwe envante repons lan. Men, nou dwe gen kouraj poze kesyon an.
+Paske objektif yon sistèm inivèsitè pa sèlman bay diplòm.
+Li dwe fòme moun ki kapab antre nan mache travay la, dirije pwojè, kreye antrepriz epi kontribye nan devlopman peyi yo.
+== s8
+Epi gen yon lòt sijè ki konn leve anpil deba sou entènèt: kesyon kosyan entèlijans, sa yo rele {IQ|ay kyou} a.
+Gen kèk tablo ki sikile sou entènèt ki prezante mwayèn {IQ|ay kyou} diferan pou Ayiti ak Repiblik Dominikèn.
+Men, èske nou konnen ki metòd yo te itilize pou jwenn chif sa yo?
+Èske tès yo te fèt sou echantiyon ki reprezante tout popilasyon an?
+Èske kondisyon edikasyon, lang, nitrisyon ak anviwònman te menm?
+Gen rechèch syantifik ki mete anpil dout sou fyab done {IQ|ay kyou} nasyonal sa yo.
+Se poutèt sa, nou pa kapab sèvi ak kèk chif ki sikile sou entènèt pou deklare yon pèp pi entèlijan pase yon lòt.
+Entèlijans yon pèp pa mezire konsa.
+Men, sa mennen nou nan yon kesyon ki pi enpòtan toujou:
+si nou gen menm kapasite imen an, poukisa rezilta sistèm edikasyon nou yo pa menm?
+== s9
+Èske pwoblèm Ayiti a se mank inivèsite?
+Oswa èske pwoblèm nan se mank laboratwa, mank finansman, mank rechèch syantifik,
+mank pwofesè ki byen ankadre etidyan yo, mank estaj pwofesyonèl, mank estabilite
+ak mank koneksyon ant inivèsite yo ak bezwen ekonomi an?
+Paske yon peyi pa devlope sèlman paske li gen anpil fakilte ak inivèsite.
+Li devlope lè enstitisyon sa yo kapab transfòme konesans an konpetans, konpetans an inovasyon,
+epi inovasyon an travay ak richès pou popilasyon an.
+== s10
+Mwen pa kwè nou dwe sèvi ak konparezon sa a pou imilye Ayiti.
+Okontrè, nou dwe sèvi avè l pou nou poze kesyon ki kapab ede nou konprann sa k ap pase nan sistèm edikasyon nou an.
+Paske li pa nòmal pou nou konte anpil enstitisyon sou papye,
+pandan n ap toujou ap chèche repons sou kalite fòmasyon yo bay ak opòtinite yo kreye.
+Kounye a, mwen vle tande opinyon nou.
+Èske Ayiti bezwen plis inivèsite,
+oswa li bezwen refòme sistèm edikasyon siperyè li a pou enstitisyon ki deja egziste yo bay pi bon rezilta?
+Epi, selon nou menm, ki sa ki pi gwo diferans ant sistèm edikasyon siperyè Ayiti ak Repiblik Dominikèn?
+Ekri opinyon nou nan kòmantè yo. Ann diskite ak agiman, ak done, ak respè.
+Pataje videyo sa a, paske se yon kesyon ki merite plis atansyon nan sosyete ayisyen an.

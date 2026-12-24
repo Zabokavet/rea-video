@@ -1,0 +1,404 @@
+[
+ {
+  "scene": "s1",
+  "text": "Imajine yon peyi ki gen prèske 200 enstitisyon edikasyon siperyè sou lis ministè li, pandan peyi vwazen li a gen 57 sèlman…",
+  "say": "Imajine yon peyi ki gen prèske de san enstitisyon edikasyon siperyè sou lis ministè li, pandan peyi vwazen li a gen senkannsèt sèlman…",
+  "raw": "Imajine yon peyi ki gen prèske {200|de san} enstitisyon edikasyon siperyè sou lis ministè li, pandan peyi vwazen li a gen {57|senkannsèt} sèlman…"
+ },
+ {
+  "scene": "s1",
+  "text": "Men, malgre sa, anpil jèn nan premye peyi a ap travèse fwontyè pou al chèche diplòm, fòmasyon ak opòtinite nan dezyèm peyi a.",
+  "say": "Men, malgre sa, anpil jèn nan premye peyi a ap travèse fwontyè pou al chèche diplòm, fòmasyon ak opòtinite nan dezyèm peyi a.",
+  "raw": "Men, malgre sa, anpil jèn nan premye peyi a ap travèse fwontyè pou al chèche diplòm, fòmasyon ak opòtinite nan dezyèm peyi a."
+ },
+ {
+  "scene": "s1",
+  "text": "Epi, gen yon lòt kontradiksyon: nan plizyè sektè pwofesyonèl, nou kontinye ap poze kesyon sou plas pwofesyonèl ayisyen yo nan mache travay peyi vwazen an.",
+  "say": "Epi, gen yon lòt kontradiksyon: nan plizyè sektè pwofesyonèl, nou kontinye ap poze kesyon sou plas pwofesyonèl ayisyen yo nan mache travay peyi vwazen an.",
+  "raw": "Epi, gen yon lòt kontradiksyon: nan plizyè sektè pwofesyonèl, nou kontinye ap poze kesyon sou plas pwofesyonèl ayisyen yo nan mache travay peyi vwazen an."
+ },
+ {
+  "scene": "s1",
+  "text": "Kijan nou rive nan sitiyasyon sa a?",
+  "say": "Kijan nou rive nan sitiyasyon sa a?",
+  "raw": "Kijan nou rive nan sitiyasyon sa a?"
+ },
+ {
+  "scene": "s1",
+  "text": "Èske se kantite enstitisyon ki enpòtan, oswa se kalite sa yo ap bay la?",
+  "say": "Èske se kantite enstitisyon ki enpòtan, oswa se kalite sa yo ap bay la?",
+  "raw": "Èske se kantite enstitisyon ki enpòtan, oswa se kalite sa yo ap bay la?"
+ },
+ {
+  "scene": "s1",
+  "text": "Rete avèk mwen, paske chif yo kapab fè nou reflechi.",
+  "say": "Rete avèk mwen, paske chif yo kapab fè nou reflechi.",
+  "raw": "Rete avèk mwen, paske chif yo kapab fè nou reflechi."
+ },
+ {
+  "scene": "s2",
+  "text": "Bonjou tout moun.",
+  "say": "Bonjou tout moun.",
+  "raw": "Bonjou tout moun."
+ },
+ {
+  "scene": "s2",
+  "text": "Jodi a, mwen vle nou fè yon ti egzèsis konparezon ant Ayiti ak Repiblik Dominikèn.",
+  "say": "Jodi a, mwen vle nou fè yon ti egzèsis konparezon ant Ayiti ak Repiblik Dominikèn.",
+  "raw": "Jodi a, mwen vle nou fè yon ti egzèsis konparezon ant Ayiti ak Repiblik Dominikèn."
+ },
+ {
+  "scene": "s2",
+  "text": "Men, se pa yon konparezon pou nou joure youn lòt, ni pou nou deklare yon pèp siperyè pase yon lòt.",
+  "say": "Men, se pa yon konparezon pou nou joure youn lòt, ni pou nou deklare yon pèp siperyè pase yon lòt.",
+  "raw": "Men, se pa yon konparezon pou nou joure youn lòt, ni pou nou deklare yon pèp siperyè pase yon lòt."
+ },
+ {
+  "scene": "s2",
+  "text": "Se yon konparezon sou edikasyon, fòmasyon pwofesyonèl, kapasite sistèm inivèsitè yo ak plas diplome yo nan ekonomi an.",
+  "say": "Se yon konparezon sou edikasyon, fòmasyon pwofesyonèl, kapasite sistèm inivèsitè yo ak plas diplome yo nan ekonomi an.",
+  "raw": "Se yon konparezon sou edikasyon, fòmasyon pwofesyonèl, kapasite sistèm inivèsitè yo ak plas diplome yo nan ekonomi an."
+ },
+ {
+  "scene": "s2",
+  "text": "Paske gen yon kesyon fondamantal nou dwe poze tèt nou:",
+  "say": "Paske gen yon kesyon fondamantal nou dwe poze tèt nou:",
+  "raw": "Paske gen yon kesyon fondamantal nou dwe poze tèt nou:"
+ },
+ {
+  "scene": "s2",
+  "text": "èske yon peyi ki gen anpil inivèsite otomatikman gen yon pi bon sistèm edikasyon?",
+  "say": "èske yon peyi ki gen anpil inivèsite otomatikman gen yon pi bon sistèm edikasyon?",
+  "raw": "èske yon peyi ki gen anpil inivèsite otomatikman gen yon pi bon sistèm edikasyon?"
+ },
+ {
+  "scene": "s3",
+  "text": "Dapre lis Direksyon Edikasyon Siperyè ak Rechèch Syantifik, DESRS, ki nan MENFP,",
+  "say": "Dapre lis Direksyon Edikasyon Siperyè ak Rechèch Syantifik, de e ès èr ès, ki nan èm e èn èf pe,",
+  "raw": "Dapre lis Direksyon Edikasyon Siperyè ak Rechèch Syantifik, {DESRS|de e ès èr ès}, ki nan {MENFP|èm e èn èf pe},"
+ },
+ {
+  "scene": "s3",
+  "text": "dokiman 2024 la klase 199 enstitisyon edikasyon siperyè ann Ayiti.",
+  "say": "dokiman de mil vennkat la klase san katrevendisnèf enstitisyon edikasyon siperyè ann Ayiti.",
+  "raw": "dokiman {2024|de mil vennkat} la klase {199|san katrevendisnèf} enstitisyon edikasyon siperyè ann Ayiti."
+ },
+ {
+  "scene": "s3",
+  "text": "Nan total sa a, gen 23 inite akademik Inivèsite Leta Ayiti, 10 Inivèsite Piblik nan Rejyon yo,",
+  "say": "Nan total sa a, gen venntwa inite akademik Inivèsite Leta Ayiti, dis Inivèsite Piblik nan Rejyon yo,",
+  "raw": "Nan total sa a, gen {23|venntwa} inite akademik Inivèsite Leta Ayiti, {10|dis} Inivèsite Piblik nan Rejyon yo,"
+ },
+ {
+  "scene": "s3",
+  "text": "158 enstitisyon prive ak 8 enstitisyon ki asosye ak lòt ministè.",
+  "say": "san senkantwit enstitisyon prive ak uit enstitisyon ki asosye ak lòt ministè.",
+  "raw": "{158|san senkantwit} enstitisyon prive ak {8|uit} enstitisyon ki asosye ak lòt ministè."
+ },
+ {
+  "scene": "s4",
+  "text": "Bò kote pa li, dapre done Ministè Edikasyon Siperyè, Syans ak Teknoloji Repiblik Dominikèn nan, MESCyT,",
+  "say": "Bò kote pa li, dapre done Ministè Edikasyon Siperyè, Syans ak Teknoloji Repiblik Dominikèn nan, mèsit,",
+  "raw": "Bò kote pa li, dapre done Ministè Edikasyon Siperyè, Syans ak Teknoloji Repiblik Dominikèn nan, {MESCyT|mèsit},"
+ },
+ {
+  "scene": "s4",
+  "text": "peyi a te konte 57 enstitisyon edikasyon siperyè: 14 piblik ak 43 prive.",
+  "say": "peyi a te konte senkannsèt enstitisyon edikasyon siperyè: katòz piblik ak karanntwa prive.",
+  "raw": "peyi a te konte {57|senkannsèt} enstitisyon edikasyon siperyè: {14|katòz} piblik ak {43|karanntwa} prive."
+ },
+ {
+  "scene": "s4",
+  "text": "Men, ann fè yon presizyon: 199 pa vle di Ayiti gen 199 inivèsite.",
+  "say": "Men, ann fè yon presizyon: san katrevendisnèf pa vle di Ayiti gen san katrevendisnèf inivèsite.",
+  "raw": "Men, ann fè yon presizyon: {199|san katrevendisnèf} pa vle di Ayiti gen {199|san katrevendisnèf} inivèsite."
+ },
+ {
+  "scene": "s4",
+  "text": "Se yon total ki gen ladan plizyè kategori enstitisyon edikasyon siperyè.",
+  "say": "Se yon total ki gen ladan plizyè kategori enstitisyon edikasyon siperyè.",
+  "raw": "Se yon total ki gen ladan plizyè kategori enstitisyon edikasyon siperyè."
+ },
+ {
+  "scene": "s5",
+  "text": "Kounye a, men kesyon ki pi enpòtan an: si nou gen yon kantite enstitisyon konsa,",
+  "say": "Kounye a, men kesyon ki pi enpòtan an: si nou gen yon kantite enstitisyon konsa,",
+  "raw": "Kounye a, men kesyon ki pi enpòtan an: si nou gen yon kantite enstitisyon konsa,"
+ },
+ {
+  "scene": "s5",
+  "text": "poukisa anpil jèn Ayisyen kontinye chwazi Repiblik Dominikèn pou yo fè etid siperyè yo?",
+  "say": "poukisa anpil jèn Ayisyen kontinye chwazi Repiblik Dominikèn pou yo fè etid siperyè yo?",
+  "raw": "poukisa anpil jèn Ayisyen kontinye chwazi Repiblik Dominikèn pou yo fè etid siperyè yo?"
+ },
+ {
+  "scene": "s5",
+  "text": "Poukisa gen paran ki oblije depanse lajan yo pou voye pitit yo etidye lòt bò fwontyè a?",
+  "say": "Poukisa gen paran ki oblije depanse lajan yo pou voye pitit yo etidye lòt bò fwontyè a?",
+  "raw": "Poukisa gen paran ki oblije depanse lajan yo pou voye pitit yo etidye lòt bò fwontyè a?"
+ },
+ {
+  "scene": "s6",
+  "text": "Èske se paske yo jwenn plis laboratwa? Plis ekipman? Plis estaj?",
+  "say": "Èske se paske yo jwenn plis laboratwa? Plis ekipman? Plis estaj?",
+  "raw": "Èske se paske yo jwenn plis laboratwa? Plis ekipman? Plis estaj?"
+ },
+ {
+  "scene": "s6",
+  "text": "Plis disiplin akademik? Plis posiblite pou yo jwenn travay apre yo fin etidye?",
+  "say": "Plis disiplin akademik? Plis posiblite pou yo jwenn travay apre yo fin etidye?",
+  "raw": "Plis disiplin akademik? Plis posiblite pou yo jwenn travay apre yo fin etidye?"
+ },
+ {
+  "scene": "s6",
+  "text": "Oswa èske se paske gen pwoblèm nan sistèm edikasyon siperyè ayisyen an ki fè etidyan yo pèdi konfyans?",
+  "say": "Oswa èske se paske gen pwoblèm nan sistèm edikasyon siperyè ayisyen an ki fè etidyan yo pèdi konfyans?",
+  "raw": "Oswa èske se paske gen pwoblèm nan sistèm edikasyon siperyè ayisyen an ki fè etidyan yo pèdi konfyans?"
+ },
+ {
+  "scene": "s6",
+  "text": "Se la nou dwe kòmanse reflechi.",
+  "say": "Se la nou dwe kòmanse reflechi.",
+  "raw": "Se la nou dwe kòmanse reflechi."
+ },
+ {
+  "scene": "s6",
+  "text": "Paske kantite enstitisyon nou genyen sou papye pa sifi.",
+  "say": "Paske kantite enstitisyon nou genyen sou papye pa sifi.",
+  "raw": "Paske kantite enstitisyon nou genyen sou papye pa sifi."
+ },
+ {
+  "scene": "s6",
+  "text": "Nou bezwen konnen ki kalite fòmasyon yo bay, ki kalifikasyon pwofesè yo genyen, ki ekipman etidyan yo disponib,",
+  "say": "Nou bezwen konnen ki kalite fòmasyon yo bay, ki kalifikasyon pwofesè yo genyen, ki ekipman etidyan yo disponib,",
+  "raw": "Nou bezwen konnen ki kalite fòmasyon yo bay, ki kalifikasyon pwofesè yo genyen, ki ekipman etidyan yo disponib,"
+ },
+ {
+  "scene": "s6",
+  "text": "epi si diplòm yo prepare moun yo pou reyalite mache travay la.",
+  "say": "epi si diplòm yo prepare moun yo pou reyalite mache travay la.",
+  "raw": "epi si diplòm yo prepare moun yo pou reyalite mache travay la."
+ },
+ {
+  "scene": "s7",
+  "text": "Ann antre pi fon toujou.",
+  "say": "Ann antre pi fon toujou.",
+  "raw": "Ann antre pi fon toujou."
+ },
+ {
+  "scene": "s7",
+  "text": "Nan domèn konstriksyon, jeni sivil, enfrastrikti, teknoloji ak lòt sektè espesyalize, nou dwe poze yon kesyon:",
+  "say": "Nan domèn konstriksyon, jeni sivil, enfrastrikti, teknoloji ak lòt sektè espesyalize, nou dwe poze yon kesyon:",
+  "raw": "Nan domèn konstriksyon, jeni sivil, enfrastrikti, teknoloji ak lòt sektè espesyalize, nou dwe poze yon kesyon:"
+ },
+ {
+  "scene": "s7",
+  "text": "ki kantite pwofesyonèl ayisyen ki rive jwenn plas yo merite nan mache travay rejyon an?",
+  "say": "ki kantite pwofesyonèl ayisyen ki rive jwenn plas yo merite nan mache travay rejyon an?",
+  "raw": "ki kantite pwofesyonèl ayisyen ki rive jwenn plas yo merite nan mache travay rejyon an?"
+ },
+ {
+  "scene": "s7",
+  "text": "Poukisa nou pa gen ase done piblik ki pèmèt nou konpare kantite enjenyè ayisyen ak dominiken",
+  "say": "Poukisa nou pa gen ase done piblik ki pèmèt nou konpare kantite enjenyè ayisyen ak dominiken",
+  "raw": "Poukisa nou pa gen ase done piblik ki pèmèt nou konpare kantite enjenyè ayisyen ak dominiken"
+ },
+ {
+  "scene": "s7",
+  "text": "ki okipe pòs teknik ak responsablite nan gwo pwojè yo?",
+  "say": "ki okipe pòs teknik ak responsablite nan gwo pwojè yo?",
+  "raw": "ki okipe pòs teknik ak responsablite nan gwo pwojè yo?"
+ },
+ {
+  "scene": "s7",
+  "text": "Èske se yon pwoblèm konpetans? Rekonesans diplòm? Eksperyans pwofesyonèl?",
+  "say": "Èske se yon pwoblèm konpetans? Rekonesans diplòm? Eksperyans pwofesyonèl?",
+  "raw": "Èske se yon pwoblèm konpetans? Rekonesans diplòm? Eksperyans pwofesyonèl?"
+ },
+ {
+  "scene": "s7",
+  "text": "Rezo travay? Oswa se yon konbinezon plizyè faktè?",
+  "say": "Rezo travay? Oswa se yon konbinezon plizyè faktè?",
+  "raw": "Rezo travay? Oswa se yon konbinezon plizyè faktè?"
+ },
+ {
+  "scene": "s7",
+  "text": "Nou pa dwe envante repons lan. Men, nou dwe gen kouraj poze kesyon an.",
+  "say": "Nou pa dwe envante repons lan. Men, nou dwe gen kouraj poze kesyon an.",
+  "raw": "Nou pa dwe envante repons lan. Men, nou dwe gen kouraj poze kesyon an."
+ },
+ {
+  "scene": "s7",
+  "text": "Paske objektif yon sistèm inivèsitè pa sèlman bay diplòm.",
+  "say": "Paske objektif yon sistèm inivèsitè pa sèlman bay diplòm.",
+  "raw": "Paske objektif yon sistèm inivèsitè pa sèlman bay diplòm."
+ },
+ {
+  "scene": "s7",
+  "text": "Li dwe fòme moun ki kapab antre nan mache travay la, dirije pwojè, kreye antrepriz epi kontribye nan devlopman peyi yo.",
+  "say": "Li dwe fòme moun ki kapab antre nan mache travay la, dirije pwojè, kreye antrepriz epi kontribye nan devlopman peyi yo.",
+  "raw": "Li dwe fòme moun ki kapab antre nan mache travay la, dirije pwojè, kreye antrepriz epi kontribye nan devlopman peyi yo."
+ },
+ {
+  "scene": "s8",
+  "text": "Epi gen yon lòt sijè ki konn leve anpil deba sou entènèt: kesyon kosyan entèlijans, sa yo rele IQ a.",
+  "say": "Epi gen yon lòt sijè ki konn leve anpil deba sou entènèt: kesyon kosyan entèlijans, sa yo rele ay kyou a.",
+  "raw": "Epi gen yon lòt sijè ki konn leve anpil deba sou entènèt: kesyon kosyan entèlijans, sa yo rele {IQ|ay kyou} a."
+ },
+ {
+  "scene": "s8",
+  "text": "Gen kèk tablo ki sikile sou entènèt ki prezante mwayèn IQ diferan pou Ayiti ak Repiblik Dominikèn.",
+  "say": "Gen kèk tablo ki sikile sou entènèt ki prezante mwayèn ay kyou diferan pou Ayiti ak Repiblik Dominikèn.",
+  "raw": "Gen kèk tablo ki sikile sou entènèt ki prezante mwayèn {IQ|ay kyou} diferan pou Ayiti ak Repiblik Dominikèn."
+ },
+ {
+  "scene": "s8",
+  "text": "Men, èske nou konnen ki metòd yo te itilize pou jwenn chif sa yo?",
+  "say": "Men, èske nou konnen ki metòd yo te itilize pou jwenn chif sa yo?",
+  "raw": "Men, èske nou konnen ki metòd yo te itilize pou jwenn chif sa yo?"
+ },
+ {
+  "scene": "s8",
+  "text": "Èske tès yo te fèt sou echantiyon ki reprezante tout popilasyon an?",
+  "say": "Èske tès yo te fèt sou echantiyon ki reprezante tout popilasyon an?",
+  "raw": "Èske tès yo te fèt sou echantiyon ki reprezante tout popilasyon an?"
+ },
+ {
+  "scene": "s8",
+  "text": "Èske kondisyon edikasyon, lang, nitrisyon ak anviwònman te menm?",
+  "say": "Èske kondisyon edikasyon, lang, nitrisyon ak anviwònman te menm?",
+  "raw": "Èske kondisyon edikasyon, lang, nitrisyon ak anviwònman te menm?"
+ },
+ {
+  "scene": "s8",
+  "text": "Gen rechèch syantifik ki mete anpil dout sou fyab done IQ nasyonal sa yo.",
+  "say": "Gen rechèch syantifik ki mete anpil dout sou fyab done ay kyou nasyonal sa yo.",
+  "raw": "Gen rechèch syantifik ki mete anpil dout sou fyab done {IQ|ay kyou} nasyonal sa yo."
+ },
+ {
+  "scene": "s8",
+  "text": "Se poutèt sa, nou pa kapab sèvi ak kèk chif ki sikile sou entènèt pou deklare yon pèp pi entèlijan pase yon lòt.",
+  "say": "Se poutèt sa, nou pa kapab sèvi ak kèk chif ki sikile sou entènèt pou deklare yon pèp pi entèlijan pase yon lòt.",
+  "raw": "Se poutèt sa, nou pa kapab sèvi ak kèk chif ki sikile sou entènèt pou deklare yon pèp pi entèlijan pase yon lòt."
+ },
+ {
+  "scene": "s8",
+  "text": "Entèlijans yon pèp pa mezire konsa.",
+  "say": "Entèlijans yon pèp pa mezire konsa.",
+  "raw": "Entèlijans yon pèp pa mezire konsa."
+ },
+ {
+  "scene": "s8",
+  "text": "Men, sa mennen nou nan yon kesyon ki pi enpòtan toujou:",
+  "say": "Men, sa mennen nou nan yon kesyon ki pi enpòtan toujou:",
+  "raw": "Men, sa mennen nou nan yon kesyon ki pi enpòtan toujou:"
+ },
+ {
+  "scene": "s8",
+  "text": "si nou gen menm kapasite imen an, poukisa rezilta sistèm edikasyon nou yo pa menm?",
+  "say": "si nou gen menm kapasite imen an, poukisa rezilta sistèm edikasyon nou yo pa menm?",
+  "raw": "si nou gen menm kapasite imen an, poukisa rezilta sistèm edikasyon nou yo pa menm?"
+ },
+ {
+  "scene": "s9",
+  "text": "Èske pwoblèm Ayiti a se mank inivèsite?",
+  "say": "Èske pwoblèm Ayiti a se mank inivèsite?",
+  "raw": "Èske pwoblèm Ayiti a se mank inivèsite?"
+ },
+ {
+  "scene": "s9",
+  "text": "Oswa èske pwoblèm nan se mank laboratwa, mank finansman, mank rechèch syantifik,",
+  "say": "Oswa èske pwoblèm nan se mank laboratwa, mank finansman, mank rechèch syantifik,",
+  "raw": "Oswa èske pwoblèm nan se mank laboratwa, mank finansman, mank rechèch syantifik,"
+ },
+ {
+  "scene": "s9",
+  "text": "mank pwofesè ki byen ankadre etidyan yo, mank estaj pwofesyonèl, mank estabilite",
+  "say": "mank pwofesè ki byen ankadre etidyan yo, mank estaj pwofesyonèl, mank estabilite",
+  "raw": "mank pwofesè ki byen ankadre etidyan yo, mank estaj pwofesyonèl, mank estabilite"
+ },
+ {
+  "scene": "s9",
+  "text": "ak mank koneksyon ant inivèsite yo ak bezwen ekonomi an?",
+  "say": "ak mank koneksyon ant inivèsite yo ak bezwen ekonomi an?",
+  "raw": "ak mank koneksyon ant inivèsite yo ak bezwen ekonomi an?"
+ },
+ {
+  "scene": "s9",
+  "text": "Paske yon peyi pa devlope sèlman paske li gen anpil fakilte ak inivèsite.",
+  "say": "Paske yon peyi pa devlope sèlman paske li gen anpil fakilte ak inivèsite.",
+  "raw": "Paske yon peyi pa devlope sèlman paske li gen anpil fakilte ak inivèsite."
+ },
+ {
+  "scene": "s9",
+  "text": "Li devlope lè enstitisyon sa yo kapab transfòme konesans an konpetans, konpetans an inovasyon,",
+  "say": "Li devlope lè enstitisyon sa yo kapab transfòme konesans an konpetans, konpetans an inovasyon,",
+  "raw": "Li devlope lè enstitisyon sa yo kapab transfòme konesans an konpetans, konpetans an inovasyon,"
+ },
+ {
+  "scene": "s9",
+  "text": "epi inovasyon an travay ak richès pou popilasyon an.",
+  "say": "epi inovasyon an travay ak richès pou popilasyon an.",
+  "raw": "epi inovasyon an travay ak richès pou popilasyon an."
+ },
+ {
+  "scene": "s10",
+  "text": "Mwen pa kwè nou dwe sèvi ak konparezon sa a pou imilye Ayiti.",
+  "say": "Mwen pa kwè nou dwe sèvi ak konparezon sa a pou imilye Ayiti.",
+  "raw": "Mwen pa kwè nou dwe sèvi ak konparezon sa a pou imilye Ayiti."
+ },
+ {
+  "scene": "s10",
+  "text": "Okontrè, nou dwe sèvi avè l pou nou poze kesyon ki kapab ede nou konprann sa k ap pase nan sistèm edikasyon nou an.",
+  "say": "Okontrè, nou dwe sèvi avè l pou nou poze kesyon ki kapab ede nou konprann sa k ap pase nan sistèm edikasyon nou an.",
+  "raw": "Okontrè, nou dwe sèvi avè l pou nou poze kesyon ki kapab ede nou konprann sa k ap pase nan sistèm edikasyon nou an."
+ },
+ {
+  "scene": "s10",
+  "text": "Paske li pa nòmal pou nou konte anpil enstitisyon sou papye,",
+  "say": "Paske li pa nòmal pou nou konte anpil enstitisyon sou papye,",
+  "raw": "Paske li pa nòmal pou nou konte anpil enstitisyon sou papye,"
+ },
+ {
+  "scene": "s10",
+  "text": "pandan n ap toujou ap chèche repons sou kalite fòmasyon yo bay ak opòtinite yo kreye.",
+  "say": "pandan n ap toujou ap chèche repons sou kalite fòmasyon yo bay ak opòtinite yo kreye.",
+  "raw": "pandan n ap toujou ap chèche repons sou kalite fòmasyon yo bay ak opòtinite yo kreye."
+ },
+ {
+  "scene": "s10",
+  "text": "Kounye a, mwen vle tande opinyon nou.",
+  "say": "Kounye a, mwen vle tande opinyon nou.",
+  "raw": "Kounye a, mwen vle tande opinyon nou."
+ },
+ {
+  "scene": "s10",
+  "text": "Èske Ayiti bezwen plis inivèsite,",
+  "say": "Èske Ayiti bezwen plis inivèsite,",
+  "raw": "Èske Ayiti bezwen plis inivèsite,"
+ },
+ {
+  "scene": "s10",
+  "text": "oswa li bezwen refòme sistèm edikasyon siperyè li a pou enstitisyon ki deja egziste yo bay pi bon rezilta?",
+  "say": "oswa li bezwen refòme sistèm edikasyon siperyè li a pou enstitisyon ki deja egziste yo bay pi bon rezilta?",
+  "raw": "oswa li bezwen refòme sistèm edikasyon siperyè li a pou enstitisyon ki deja egziste yo bay pi bon rezilta?"
+ },
+ {
+  "scene": "s10",
+  "text": "Epi, selon nou menm, ki sa ki pi gwo diferans ant sistèm edikasyon siperyè Ayiti ak Repiblik Dominikèn?",
+  "say": "Epi, selon nou menm, ki sa ki pi gwo diferans ant sistèm edikasyon siperyè Ayiti ak Repiblik Dominikèn?",
+  "raw": "Epi, selon nou menm, ki sa ki pi gwo diferans ant sistèm edikasyon siperyè Ayiti ak Repiblik Dominikèn?"
+ },
+ {
+  "scene": "s10",
+  "text": "Ekri opinyon nou nan kòmantè yo. Ann diskite ak agiman, ak done, ak respè.",
+  "say": "Ekri opinyon nou nan kòmantè yo. Ann diskite ak agiman, ak done, ak respè.",
+  "raw": "Ekri opinyon nou nan kòmantè yo. Ann diskite ak agiman, ak done, ak respè."
+ },
+ {
+  "scene": "s10",
+  "text": "Pataje videyo sa a, paske se yon kesyon ki merite plis atansyon nan sosyete ayisyen an.",
+  "say": "Pataje videyo sa a, paske se yon kesyon ki merite plis atansyon nan sosyete ayisyen an.",
+  "raw": "Pataje videyo sa a, paske se yon kesyon ki merite plis atansyon nan sosyete ayisyen an."
+ }
+]
