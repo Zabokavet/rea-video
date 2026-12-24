@@ -6,7 +6,7 @@ import numpy as np,soundfile as sf
 import plan,sound
 H=os.path.dirname(os.path.abspath(__file__));a=argparse.ArgumentParser()
 for x in('work','media','out'):a.add_argument(x)
-a.add_argument('--to',type=int,default=66);a.add_argument('--voice');a.add_argument('--timing');a.add_argument('--crf',default='20');A=a.parse_args()
+a.add_argument('--to',type=int,default=66);a.add_argument('--voice');a.add_argument('--timing');a.add_argument('--crf',default='20');a.add_argument('--bed',help='only write the music+effects track (no voice) to this wav');A=a.parse_args()
 SEG=json.load(open(H+'/segments.json'));PH=json.load(open(A.media+'/photos.json'));W=A.work;os.makedirs(W,exist_ok=True);FPS=30
 sh=lambda *c:subprocess.run(c,check=True)
 # ---- timing: list of {s,e,w:[[word,start,end],...]}
@@ -43,6 +43,14 @@ for k,(i0,i1,vs) in enumerate(plan.PLAN):
         if kd=='p':LAB.append((b[j],b[j+1],'Cap',o['cap']+r'\N{\fs32\alpha&H30&}Foto: '+f"{PH[n]['by']} / {PH[n]['lic']}"))
         if kd=='v':LAB.append((b[j],b[j+1],'Cap',o.get('cap') or r'{\fs32\alpha&H40&}Imaj ilistrasyon'))
 assert sum(s['nf'] for s in SH)==NF,(sum(s['nf'] for s in SH),NF)
+if A.bed:
+    N=int(END*48000);fx=np.zeros((2,N))
+    for s in SH:
+        t=s['f0']/FPS
+        if s['first'] and t>1:sound.add(fx,t-.35,sound.whoosh(),.16)
+        if s['kd']=='g':
+            for j,c in enumerate(s['cue']):sound.add(fx,t+max(c,0),sound.hit() if j==0 and s['n'] in('stat_ht','stat_dr','compare','not199') else sound.tick(),.22 if j==0 else .16)
+    sf.write(A.bed,np.tanh((sound.music(END)*.05+fx).T),48000);sys.exit()
 # ---- render shots (cached by content)
 gr=W+'/grad.png'
 if not os.path.exists(gr):
