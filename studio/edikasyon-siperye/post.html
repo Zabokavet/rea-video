@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:BC;font-weight:700;src:url(fonts/BarlowCondensed-Bold.ttf)}@font-face{font-family:BC;font-weight:800;src:url(fonts/BarlowCondensed-ExtraBold.ttf)}@font-face{font-family:B;font-weight:600;src:url(fonts/Barlow-SemiBold.ttf)}
+body{margin:0}canvas{display:block;width:1080px;height:1350px}</style><canvas id=c width=2160 height=2700></canvas><script>
+const c=document.getElementById('c').getContext('2d');c.scale(2,2);const W=1080,H=1350;
+const T=(s,x,y,z,col='#fff',w=800,f='BC',al='center')=>{c.font=`${w} ${z}px ${f}`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)};
+const X=(lo,la)=>[W/2+(lo+71.42)*163*.946,705-(la-18.85)*163];
+function path(ps,dy=0){c.beginPath();for(const p of ps){p.forEach((q,i)=>{const[x,y]=X(q[0],q[1]);i?c.lineTo(x,y+dy):c.moveTo(x,y+dy)});c.closePath()}}
+function land(ps,top,side,hi){c.save();c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=50;c.shadowOffsetY=50;path(ps,30);c.fillStyle=side;c.fill();c.restore();for(let d=30;d>0;d--){path(ps,d);c.fillStyle=side;c.fill()}path(ps);const g=c.createLinearGradient(0,520,0,880);g.addColorStop(0,hi);g.addColorStop(1,top);c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.5;c.stroke()}
+function book(x,y,w,h,col,dark,flip){// lying book: cover wraps the spine side, pages show on the other end
+ c.save();if(flip){c.translate(2*x+w,0);c.scale(-1,1)}
+ c.fillStyle='#F3EAD6';c.fillRect(x+10,y+5,w-16,h-10);c.strokeStyle='rgba(120,95,60,.35)';c.lineWidth=1;for(let i=1;i<5;i++){c.beginPath();c.moveTo(x+w*.8,y+5+i*(h-10)/5);c.lineTo(x+w-7,y+5+i*(h-10)/5);c.stroke()}
+ c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,6,3);c.fill();c.beginPath();c.roundRect(x,y+h-6,w,6,3);c.fill();
+ const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,col);g.addColorStop(1,dark);c.fillStyle=g;c.beginPath();c.roundRect(x,y,w*.8,h,[9,0,0,9]);c.fill();
+ c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x+w*.09,y,4,h);c.fillRect(x+w*.67,y,4,h);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+w*.24,y+h/2-2.5,w*.32,5);c.restore()}
+function openBook(x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=14;c.shadowOffsetY=6;
+ c.fillStyle='#A32525';c.beginPath();c.moveTo(0,14);c.quadraticCurveTo(-50,-10,-104,6);c.lineTo(-104,-52);c.lineTo(104,-52);c.lineTo(104,6);c.quadraticCurveTo(50,-10,0,14);c.fill();c.shadowColor='transparent';
+ for(const k of[-1,1]){const g=c.createLinearGradient(0,0,k*98,0);g.addColorStop(0,'#D8CBB0');g.addColorStop(.18,'#FFF9EA');g.addColorStop(1,'#F3EAD6');c.fillStyle=g;c.beginPath();c.moveTo(0,6);c.quadraticCurveTo(k*48,-20,k*97,-4);c.lineTo(k*97,-68);c.quadraticCurveTo(k*48,-84,0,-58);c.fill();c.strokeStyle='rgba(90,75,50,.45)';c.lineWidth=2.5;for(let i=0;i<4;i++){c.beginPath();c.moveTo(k*14,-44+i*12);c.quadraticCurveTo(k*50,-64+i*12,k*84,-54+i*12);c.stroke()}}c.restore()}
+function stack(cx,base,cols){let y=base;cols.forEach(([w,h,a,b,dx],i)=>{y-=h;if(!i){c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(cx,base+3,w*.56,12,0,0,7);c.fill()}book(cx-w/2+dx,y,w,h,a,b,i%2)});return y}
+window.go=async G=>{await Promise.all(['700 9px BC','800 9px BC','600 9px B'].map(f=>document.fonts.load(f,'Aè')));
+ let g=c.createRadialGradient(W/2,640,80,W/2,680,950);g.addColorStop(0,'#1B4384');g.addColorStop(.5,'#0D2144');g.addColorStop(1,'#050A16');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(140,180,250,.07)';c.lineWidth=2;for(let i=0;i<20;i++){c.beginPath();c.moveTo(0,i*90);c.lineTo(W,i*90);c.moveTo(i*90,0);c.lineTo(i*90,H);c.stroke()}
+ T('AYITI BEZWEN PLIS INIVÈSITE',W/2,126,90);T('OSWA YON',W/2,198,56,'#A9B7D0',700);T('PI BON SISTÈM EDIKASYON?',W/2,302,98,'#FFCB2E');
+ land(G.DOM,'#2F6FE0','#173F8C','#5B9BFF');land(G.HTI,'#C98A00','#7A5200','#F0B429');
+ const R=['#D63A3A','#8E1F1F'],B=['#2B5CB8','#16336D'],Y=['#F2B92B','#B37F0A'],N=['#F4F6FA','#A9B4C8'],K=['#1E8A6B','#0E5240'];
+ const a=stack(418,662,[[142,36,...B,0],[130,32,...R,4],[136,34,...K,-3],[122,30,...B,3]]);openBook(418,a-6,.74);
+ const b=stack(655,662,[[142,36,...R,0],[130,32,...Y,-4],[136,34,...B,3],[122,30,...R,-3]]);openBook(655,b-6,.74);
+ c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=12;c.shadowOffsetY=3;T('AYITI',424,792,58);T('REP. DOMINIKÈN',745,752,60);c.restore();
+ for(const[x,n,s,col]of[[285,'199','Sous: DESRS, 2024','#F0B429'],[795,'57','Sous: MESCyT, 2025','#5B9BFF']]){T(n,x,1050,160);T('ENSTITISYON',x,1108,44,'#fff',700);c.fillStyle=col;c.beginPath();c.roundRect(x-90,1122,180,7,4);c.fill();T(s,x,1160,25,'#B9C6DD',600,'B')}
+ c.fillStyle='#D92F2F';c.fillRect(0,1200,W,150);c.fillStyle='#fff';c.beginPath();c.arc(112,1275,42,0,7);c.fill();c.fillStyle='#D92F2F';c.beginPath();c.moveTo(99,1252);c.lineTo(99,1298);c.lineTo(138,1275);c.fill();
+ T('GADE VIDEYO A NAN PREMYE KÒMANTÈ A',182,1277,56,'#fff',800,'BC','left');T('ARONSON LOUIS',182,1322,34,'#FFE08A',700,'BC','left')}
+</script>
