@@ -12,7 +12,7 @@ sc=[];[sc.append(s['scene']) for s in SEG if s['scene'] not in sc]
 for k in sc:
     raw=subprocess.run(['ffmpeg','-v','error','-i',f'{D}/{k}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     x=np.frombuffer(raw,np.float32).astype(np.float64)
-    lv=np.sqrt(np.convolve(x**2,np.ones(960)/960,'same'));on=np.where(lv>.008)[0];a=max(0,on[0]-int(.06*SR));b=min(len(x),on[-1]+int(.2*SR));x=x[a:b]
+    lv=np.sqrt(np.convolve(x**2,np.ones(960)/960,'same'));on=np.where(lv>.008)[0];a=max(0,on[0]-int(.12*SR));b=min(len(x),on[-1]+int(.2*SR));x=x[a:b]
     f=int(.02*SR);x[:f]*=np.linspace(0,1,f);x[-f:]*=np.linspace(1,0,f)
     disp=[];spoken=[]                       # displayed word -> its spoken words
     for i,s in enumerate(SEG):

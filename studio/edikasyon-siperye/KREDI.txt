@@ -67,5 +67,5 @@ Videyo: Pexels (lisans Pexels); lis la pa gen lyen tout klip yo
 - https://www.pexels.com/video/9753876/
 
 Kat / Maps: Natural Earth (domèn piblik)
-Vwa / Voice: ElevenLabs (Guillaume), atravè vidIQ — vwa entèlijans atifisyèl
+Vwa / Voice: Fatiman-TTS-v2 (jsbeaudry), CC BY 4.0 — https://huggingface.co/jsbeaudry/Fatiman-TTS-v2 — baze sou Pocket TTS (Kyutai); vwa entèlijans atifisyèl, son an ajiste
 Mizik ak efè son: orijinal
