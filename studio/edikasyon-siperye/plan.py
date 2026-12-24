@@ -64,7 +64,7 @@ PLAN=[
  (55,56,[G('chain',cue=['konesans','konpetans,','inovasyon,','travay'])]),
  # 10 CONCLUSION
  (57,57,[V('cap2',cap='Okap, Ayiti')]),
- (58,58,[V('study3',at=12),V('prof1',at=5),V('group3',at=8)]),
+ (58,58,[V('study3',at=12),V('prof2',at=4),V('group3',at=8)]),
  (59,59,[P('lib_old',cap='Bibliyotèk Haitian-American Institute, Pòtoprens (foto achiv)')]),
  (60,60,[V('micro3',at=9),V('eng_woman',at=7)]),
  (61,61,[V('phone2',at=4)]),
