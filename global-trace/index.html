@@ -84,7 +84,7 @@ footer{margin-top:44px;background:var(--tint);padding:26px 0 40px}footer p{max-w
 <footer><div class="in">
 <p><strong>Public information only.</strong> Global Trace reads public sources without logging in. It does not look up home addresses, private data or photos, and it does no facial recognition. Results can be wrong and do not prove anyone's identity.</p>
 <p>Do not use it to harass, stalk or expose anyone, or to make decisions about jobs, housing, credit or insurance.</p>
-<p>Searches are not saved by this page. What you enter goes straight from your browser to the sources listed above, and they can see your IP address. Emails are sent to Gravatar as a hash, but to GitHub and OpenPGP as typed.</p>
+<p>Searches are not saved by this page. What you enter goes straight from your browser to the sources listed above, and they can see your IP address. Emails are sent to Gravatar as a hash, but to GitHub and OpenPGP as typed. The part before the @ is also checked as a username at the other sources.</p>
 </div></footer>
 <script>
 {
@@ -95,7 +95,13 @@ const LV=['confirmed','possible','unconfirmed'], cap=s=>s[0].toUpperCase()+s.sli
 /* ---------- fetching ---------- */
 class SourceError extends Error{}
 // Returns parsed JSON (or text), or null when the source says "no such account".
-async function get(url,{none=[404],text=false}={}){
+// A dropped connection is retried once, because free sources fail now and then.
+async function get(url,o){
+  try{return await getOnce(url,o)}catch(e){if(e.message!==UNREACHED)throw e}
+  await new Promise(r=>setTimeout(r,800));return getOnce(url,o);
+}
+const UNREACHED='Could not be reached from this browser.';
+async function getOnce(url,{none=[404],text=false}={}){
   const c=new AbortController(), t=setTimeout(()=>c.abort(),12000);
   try{
     const r=await fetch(url,{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});
@@ -105,7 +111,7 @@ async function get(url,{none=[404],text=false}={}){
     return text?await r.text():await r.json();
   }catch(e){
     if(e instanceof SourceError)throw e;
-    throw new SourceError(e.name==='AbortError'?'No answer within 12 seconds.':'Could not be reached from this browser.');
+    throw new SourceError(e.name==='AbortError'?'No answer within 12 seconds.':UNREACHED);
   }finally{clearTimeout(t)}
 }
 const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch{return null}};
@@ -131,7 +137,7 @@ function ident(u){
   if(h==='news.ycombinator.com'&&x.searchParams.get('id'))return{p:'Hacker News',h:x.searchParams.get('id'),key:'hn:'+x.searchParams.get('id')};
   return{p:'Website',h:h+x.pathname.replace(/\/$/,''),key:h+x.pathname.replace(/\/$/,'')+x.search};
 }
-const NOTIED=' Neither is tied to the link you entered.';
+const NOTIED=' Neither is tied to what you entered.';
 const acc=(platform,handle,url,source,level,reason,extra={})=>({platform,handle,url,sources:[source],level,reason,links:[],verified:[],...extra});
 const SAME='An account with this exact username exists. Nothing shows it belongs to the person you are looking for.';
 const uSrc=(name,url,fn)=>({name,use:['username'],by:'Username',run:async q=>{
@@ -199,7 +205,7 @@ const SOURCES=[
    const f=d.fields||[];return{handle:d.acct,url:d.url,name:d.display_name,links:[...linksIn(d.note),...f.flatMap(x=>linksIn(x.value))],verified:f.filter(x=>x.verified_at).flatMap(x=>linksIn(x.value))}}),
  uSrc('Hacker News','https://news.ycombinator.com',async u=>{const d=await get('https://hacker-news.firebaseio.com/v0/user/'+enc(u.replace(/[.$#[\]/]/g,'_'))+'.json');
    return d&&d.id===u?{handle:d.id,url:'https://news.ycombinator.com/user?id='+enc(d.id),links:linksIn(d.about)}:null}),
- uSrc('DEV','https://dev.to',async u=>{const d=await get('https://dev.to/api/users/by_username?url='+enc(u));return d&&{handle:d.username,url:'https://dev.to/'+enc(d.username),name:d.name,
+ uSrc('DEV','https://dev.to',async u=>{const d=await get('https://dev.to/api/users/by_username?url='+enc(u.toLowerCase()));return d&&{handle:d.username,url:'https://dev.to/'+enc(d.username),name:d.name,
    links:[d.website_url,d.github_username&&'https://github.com/'+enc(d.github_username),d.twitter_username&&'https://x.com/'+enc(d.twitter_username)]}}),
  uSrc('npm','https://www.npmjs.com',async u=>{const n=u.toLowerCase(),d=await get('https://registry.npmjs.org/-/v1/search?size=5&text='+enc('maintainer:'+n));
    return d?.objects?.some(o=>o.package.maintainers?.some(m=>m.username===n))?{handle:n,url:'https://www.npmjs.com/~'+enc(n)}:null}),
@@ -211,9 +217,11 @@ const SOURCES=[
  uSrc('Chess.com','https://www.chess.com',async u=>{if(!/^[\w-]+$/.test(u))return null;const d=await get('https://api.chess.com/pub/player/'+enc(u.toLowerCase()));return d&&!/^closed/.test(d.status||'')?{handle:d.username,url:d.url,name:d.name}:null}),
  {name:'TikTok',use:['username','tiktok'],by:'Username, TikTok link',run:async q=>{
    if(!/^[\w.]{2,24}$/.test(q.username))return[];
-   const u='https://www.tiktok.com/@'+q.username, d=await get('https://www.tiktok.com/oembed?url='+enc(u),{none:[400,404]});
+   const h=q.username.toLowerCase(), u='https://www.tiktok.com/@'+h, d=await get('https://www.tiktok.com/oembed?url='+enc(u),{none:[400,404]}).catch(e=>{
+     // TikTok's "no such account" answer is unreadable to browsers, so the two cases cannot be told apart.
+     throw e.message===UNREACHED?new SourceError('Either no account has this name, or TikTok could not be reached.'):e});
    if(!d||!(d.author_name||d.author_url))return[];
-   return[acc('TikTok',q.username,u,{name:'TikTok public embed service',url:u},q.kind==='tiktok'?'confirmed':'unconfirmed',q.kind==='tiktok'?'TikTok reports that the account in your link is public.':SAME,{name:d.author_name&&d.author_name!==q.username?d.author_name:'',seed:q.kind==='tiktok'})]}},
+   return[acc('TikTok',h,u,{name:'TikTok public embed service',url:u},q.kind==='tiktok'?'confirmed':'unconfirmed',q.kind==='tiktok'?'TikTok reports that the account in your link is public.':SAME,{name:d.author_name&&d.author_name!==h?d.author_name:'',seed:q.kind==='tiktok'})]}},
  {name:'Wikidata',use:['username','tiktok','facebook','phone'],by:'Username, links, organisation phone',run:async q=>{
    if(q.kind==='phone'){
      const n=q.phone, forms=[n.number,n.formatInternational(),n.formatInternational().replace(/ /g,'-')];
@@ -236,7 +244,11 @@ const OFF=[
 function parse(raw,kind){
   const s=raw.trim(), bad=m=>{throw new Error(m)};
   if(kind==='auto')kind=/(facebook|fb|tiktok)\.(com|me)\b/i.test(s)||/^https?:/i.test(s)?'link':/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)?'email':/^\+?[\d\s().-]{7,}$/.test(s)?'phone':'username';
-  if(kind==='email'){if(!/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]{2,}$/.test(s))bad('That email does not look complete. Check it and try again.');return{kind,email:s.toLowerCase(),show:s.toLowerCase()}}
+  if(kind==='email'){if(!/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]{2,}$/.test(s))bad('That email does not look complete. Check it and try again.');
+    const email=s.toLowerCase(), local=email.split('@')[0].split('+')[0];
+    // Shared mailbox names would only match strangers.
+    const ok=/^[\w.-]{3,60}$/.test(local)&&!/^(info|admin|support|contact|hello|sales|office|mail|email|help|security|noreply|no-reply|team|service|billing|webmaster|postmaster)$/.test(local);
+    return{kind,email,username:ok?local:'',show:email}}
   if(kind==='phone'){
     if(!s.startsWith('+'))bad('Start the phone number with + and the country code, for example +44 20 7946 0000.');
     if(!window.libphonenumber)bad('The phone checker did not load. Reload the page.');
@@ -291,16 +303,19 @@ function board(st){
 }
 const idle=()=>[...SOURCES.map(s=>({name:s.name,st:'wait',note:s.by+'. Free, no key.'})),...OFF.map(([name,note])=>({name,st:'off',note}))];
 async function search(q){
-  const id=++run, users=['tiktok','facebook'].includes(q.kind)&&!/^\d+$/.test(q.username);
+  const id=++run, users=['tiktok','facebook','email'].includes(q.kind)&&q.username&&!/^\d+$/.test(q.username);
   const st=idle(), found=[];
   const jobs=SOURCES.map(async(s,i)=>{
-    // A pasted link also checks the same username elsewhere; those stay unconfirmed.
+    // Links and emails also check the username part elsewhere; a name match alone stays unconfirmed.
     const direct=s.use.includes(q.kind), viaName=users&&s.use.includes('username');
     if(!direct&&!viaName){st[i]={name:s.name,st:'skip',note:'Does not search by '+(q.kind==='tiktok'||q.kind==='facebook'?'this link':q.kind)+'.'};return}
     st[i].st='busy';
-    try{const r=await s.run(direct?q:{...q,kind:'username'});
-      if(!direct)for(const x of r)if(x.level==='confirmed'){x.level='possible';x.reason+=NOTIED}
-      found.push(...r);st[i].st=r.length?'found':'none';st[i].note=r.length?r.length+(r.length>1?' public matches':' public match'):'Nothing public found here.'}
+    try{const r=[], byName=direct?[]:null;
+      if(direct)r.push(...await s.run(q));
+      if(viaName&&(!direct||q.kind==='email'))(byName||r).push(...await s.run({...q,kind:'username'}));
+      for(const x of byName||r){if(x.level==='confirmed'){x.level='possible';x.reason+=NOTIED}
+        if(q.kind==='email'&&x.reason===SAME)x.reason='This username is the same as the part of the email before the @. Nothing else links it to this email, so it may be a different person.'}
+      if(byName)r.push(...byName);found.push(...r);st[i].st=r.length?'found':'none';st[i].note=r.length?r.length+(r.length>1?' public matches':' public match'):'Nothing public found here.'}
     catch(e){st[i].st='error';st[i].note=e instanceof SourceError?e.message:'The source sent an answer that could not be read.'}
     if(id===run)board(st);
   });
@@ -309,17 +324,21 @@ async function search(q){
   state={q,st,when:new Date(),res:combine(found,q)};show();
 }
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-function headline(s){return s.res.length?(s.res.length===1?'1 public match':s.res.length+' public matches')+' for '+s.q.show:'No public match for '+s.q.show}
+// Every source failing at once means the page itself has no internet access.
+function offline(s){const a=s.st.filter(x=>!['skip','off'].includes(x.st));return a.length>1&&a.every(x=>x.st==='error')}
+function headline(s){return s.res.length?(s.res.length===1?'1 public match':s.res.length+' public matches')+' for '+s.q.show:offline(s)?'The search could not run':'No public match for '+s.q.show}
 function notes(s){
   const o=[], bad=s.st.filter(x=>x.st==='error').map(x=>x.name), q=s.q;
   if(q.kind==='phone'){let c=q.phone.country;try{c=new Intl.DisplayNames(['en'],{type:'region'}).of(c)}catch{}
     const t={MOBILE:'mobile',FIXED_LINE:'landline',FIXED_LINE_OR_MOBILE:'landline or mobile',VOIP:'internet phone',TOLL_FREE:'toll-free',PREMIUM_RATE:'premium rate'}[q.phone.getType()];
     o.push('Valid number format'+(c?', '+c:'')+(t?', '+t:'')+'. This comes from public numbering rules and does not say who uses it.')}
+  if(q.kind==='phone')o.push('Only organisations that publish their number can match here. A personal number will normally show no match.');
+  if(offline(s)){o.push('No source could be reached, so this is not a real "no match". This usually happens when the page is open in a preview, inside another app, or without internet. Download the file and open it in Chrome, Edge, Firefox or Safari, then search again.');return o}
   if(q.kind==='facebook')o.push('Facebook is not connected, so this profile itself was not checked. Matches below come from other sources.');
   if(bad.length)o.push('Not checked because the source was unavailable: '+bad.join(', ')+'. An account may still exist there.');
   return o}
 function show(){
-  const s=state,q=s.q;$('go').disabled=false;$('msg').textContent='Search finished.';$('out').hidden=false;$('sum').textContent=headline(s);
+  const s=state,q=s.q;$('go').disabled=false;$('msg').textContent=offline(s)?'No source could be reached. See below.':'Search finished.';$('out').hidden=false;$('sum').textContent=headline(s);
   const n=notes(s);$('note').hidden=!n.length;$('note').replaceChildren(...n.map(t=>el('p','',t)));
   $('res').replaceChildren(...s.res.map(r=>{
     const li=el('li'),lv=el('div','lv '+r.level),d=el('div');lv.append(el('i'),cap(r.level));
